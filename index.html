@@ -3,10 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIMPAN PINJAM & ARISAN — IKN MAUMERE</title>
+  <title>IKN Maumere — Dashboard Simpan Pinjam & Arisan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
+    :root {
+      --bg-canvas: #F4F5FB;
+      --bg-surface: #FFFFFF;
+      --accent-purple: #7C5DFA;
+      --accent-purple-soft: #F3EEFF;
+      --text-primary: #1E1B4B;
+      --text-muted: #64748B;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
     body.printing-recap * {
       visibility: hidden;
     }
@@ -42,431 +56,549 @@
       }
       body:not(.printing-recap) #receiptPaper {
         box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
+        border: 1px solid #e2e8f0 !important;
         max-width: 100% !important;
         margin: 0 auto !important;
       }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen">
-  <!-- KONFIGURASI: Isi URL Web App Google Apps Script setelah di-deploy -->
+<body class="min-h-screen antialiased">
   <script>
     const CONFIG = {
-      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyeSrJnw9CKmnAwwjfmCV_b5qsme4nP2aFBRpDwD9nf5J-ijC2vAddo2gFXavCk4uFO/exec", // Contoh: "https://script.google.com/macros/s/AKfycbyeSrJnw9CKmnAwwjfmCV_b5qsme4nP2aFBRpDwD9nf5J-ijC2vAddo2gFXavCk4uFO/exec"
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyeSrJnw9CKmnAwwjfmCV_b5qsme4nP2aFBRpDwD9nf5J-ijC2vAddo2gFXavCk4uFO/exec",
       PENGURUS_PIN: "IKN2026",
       NAMA_ORGANISASI: "IKN Maumere (Ikatan Keluarga Nubalolo Maumere)"
     };
   </script>
 
-  <!-- Header -->
-  <header class="bg-emerald-900 text-white shadow">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- ================= SIDEBAR KIRI (TEMA PUTIH & UNGU LEMBUT) ================= -->
+    <aside class="no-print w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-100 flex flex-col justify-between p-4 shrink-0">
       <div>
-        <span class="text-xs uppercase tracking-wider bg-emerald-800 px-2.5 py-1 rounded text-emerald-200">
-          Sistem Informasi & Dashboard Transparansi
-        </span>
-        <h1 class="text-xl md:text-2xl font-bold mt-1">SIMPAN PINJAM & ARISAN — IKN MAUMERE</h1>
-        <p class="text-xs text-emerald-200" id="orgSubtitle">Ikatan Keluarga Nubalolo Maumere • Pemantauan Anggota, Pengawas & Pencatatan Pengurus</p>
+        <!-- Brand Header -->
+        <div class="flex items-center gap-3 px-2 py-2 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-500 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+            IKN
+          </div>
+          <div>
+            <p class="text-base font-bold text-slate-900 leading-tight">IKN Maumere</p>
+            <p class="text-[11px] text-slate-400">Simpan Pinjam & Arisan</p>
+          </div>
+        </div>
+
+        <!-- Menu Navigasi -->
+        <nav class="space-y-1">
+          <button id="tab-dashboard" onclick="switchTab('dashboard')"
+            class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-violet-50 text-violet-700 transition">
+            <span>Dashboard</span>
+          </button>
+          <button id="tab-anggota" onclick="switchTab('anggota')"
+            class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition">
+            <span>Data Anggota</span>
+          </button>
+          <button id="tab-arisan" onclick="switchTab('arisan')"
+            class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition">
+            <span>Arisan Bulanan</span>
+          </button>
+          <button id="tab-shu" onclick="switchTab('shu')"
+            class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition">
+            <span>Rekap SHU & THR</span>
+          </button>
+          <button id="tab-rekap" onclick="switchTab('rekap')"
+            class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition">
+            <span>Rekap Bulanan</span>
+          </button>
+          <button id="tab-pengurus" onclick="switchTab('pengurus')"
+            class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition">
+            <span>Input Transaksi</span>
+          </button>
+        </nav>
       </div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <span id="modeBadge" class="text-xs px-3 py-1.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
-          Mode Lokal / Demo (Isi APPS_SCRIPT_URL untuk Sinkron Sheet)
-        </span>
-        <button onclick="refreshData()" class="bg-emerald-700 hover:bg-emerald-600 text-white text-sm px-3.5 py-2 rounded-lg transition">
-          Refresh Data
+
+      <!-- Kartu Pintasan Bawah Sidebar (Aksen Ungu Lembut ala Referensi) -->
+      <div class="mt-6 p-4 rounded-2xl bg-[#F3EEFF] border border-violet-100 text-center space-y-2.5">
+        <div class="w-10 h-10 mx-auto rounded-xl bg-violet-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+          PDF
+        </div>
+        <div>
+          <p class="text-sm font-bold text-slate-900">Laporan & Kwitansi</p>
+          <p class="text-[11px] text-slate-500 leading-relaxed">Cetak rekap bulanan atau kwitansi transaksi ke PDF.</p>
+        </div>
+        <button onclick="switchTab('rekap')"
+          class="w-full py-2 px-3 rounded-xl bg-white hover:bg-violet-50 text-violet-700 font-semibold text-xs border border-violet-200 shadow-2xs transition">
+          Buka Rekap PDF
         </button>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <!-- Navigasi Tab -->
-  <nav class="bg-white border-b sticky top-0 z-20 no-print">
-    <div class="max-w-7xl mx-auto px-4 flex gap-2 overflow-x-auto py-2">
-      <button id="tab-dashboard" onclick="switchTab('dashboard')" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-800 text-white whitespace-nowrap">
-        Dashboard Pemantauan
-      </button>
-      <button id="tab-anggota" onclick="switchTab('anggota')" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap">
-        Rekap Per Anggota
-      </button>
-      <button id="tab-arisan" onclick="switchTab('arisan')" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap">
-        Arisan Bulanan
-      </button>
-      <button id="tab-shu" onclick="switchTab('shu')" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap">
-        Rekap SHU & THR
-      </button>
-      <button id="tab-rekap" onclick="switchTab('rekap')" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap">
-        Rekap Bulanan
-      </button>
-      <button id="tab-pengurus" onclick="switchTab('pengurus')" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap">
-        Input Transaksi (Pengurus)
-      </button>
-    </div>
-  </nav>
-
-  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-    <!-- Notifikasi -->
-    <div id="alertBox" class="hidden p-4 rounded-xl text-sm font-medium no-print"></div>
-
-    <!-- ================= TAB 1: DASHBOARD PEMANTAUAN ================= -->
-    <section id="view-dashboard" class="space-y-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <p class="text-xs font-medium text-slate-500">Total Simpanan Anggota</p>
-          <p id="kpiSimpanan" class="text-xl font-bold text-emerald-800 mt-1">Rp 0</p>
-          <p class="text-xs text-slate-400 mt-1">Pokok + Wajib + Sukarela</p>
+    <!-- ================= AREA UTAMA ================= -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="no-print px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 id="pageTitle" class="text-2xl font-bold text-slate-900">Dashboard</h1>
+          <p class="text-xs text-slate-500">Ikatan Keluarga Nubalolo Maumere • Transparansi Kas, Pinjaman & Arisan</p>
         </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <p class="text-xs font-medium text-slate-500">Total Dana Solidaritas</p>
-          <p id="kpiSolidaritas" class="text-xl font-bold text-teal-700 mt-1">Rp 0</p>
-          <p class="text-xs text-slate-400 mt-1">Dana keluarga / sosial anggota</p>
-        </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <p class="text-xs font-medium text-slate-500">Saldo Pinjaman Berjalan</p>
-          <p id="kpiPinjaman" class="text-xl font-bold text-amber-700 mt-1">Rp 0</p>
-          <p class="text-xs text-slate-400 mt-1">Pokok pinjaman belum lunas</p>
-        </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <p class="text-xs font-medium text-slate-500">Arisan Terealisasi</p>
-          <p id="kpiArisan" class="text-xl font-bold text-slate-800 mt-1">0 / 30</p>
-          <p class="text-xs text-slate-400 mt-1">Anggota sudah dapat giliran</p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm lg:col-span-2">
-          <h2 class="text-base font-bold text-slate-800 mb-3">Ringkasan Arus Kas per Kategori (Transaksi Tercatat)</h2>
-          <canvas id="trxChart" height="120"></canvas>
-        </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <h2 class="text-base font-bold text-slate-800 mb-3">Catatan Pengawas</h2>
-          <ul class="space-y-2.5 text-sm text-slate-600">
-            <li class="p-3 bg-slate-50 rounded-lg">• Semua setoran bulanan (Simpanan Wajib, Dana Keluarga, Angsuran Pokok & Bunga, serta Arisan) masuk ke satu log transaksi terpusat.</li>
-            <li class="p-3 bg-slate-50 rounded-lg">• Suku bunga pinjaman standar acuan organisasi: <strong>1% / bulan</strong>.</li>
-            <li class="p-3 bg-slate-50 rounded-lg">• Gunakan tombol <strong>Kwitansi</strong> pada riwayat transaksi atau arisan untuk mencetak atau menyimpan bukti PDF.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-          <h2 class="text-base font-bold text-slate-800">Riwayat Transaksi Terbaru</h2>
-          <input id="searchTrx" oninput="renderTransactions()" type="text" placeholder="Cari nama anggota atau jenis transaksi..."
-            class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm w-full sm:w-72" />
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 border-b">
-                <th class="py-2.5 px-3">Tanggal</th>
-                <th class="py-2.5 px-3">Periode</th>
-                <th class="py-2.5 px-3">Anggota</th>
-                <th class="py-2.5 px-3">Jenis Transaksi</th>
-                <th class="py-2.5 px-3 text-right">Nominal</th>
-                <th class="py-2.5 px-3">Keterangan</th>
-                <th class="py-2.5 px-3 text-center">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="trxTableBody" class="divide-y"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 2: REKAP PER ANGGOTA ================= -->
-    <section id="view-anggota" class="hidden space-y-4">
-      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-base font-bold text-slate-800">Daftar Saldo Simpanan, Pinjaman & Status Arisan Anggota</h2>
-            <p class="text-xs text-slate-500">Dapat dipantau langsung oleh seluruh anggota dan tim pengawas</p>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <div id="todayPill" class="bg-white border border-slate-200/80 text-slate-600 text-xs font-medium px-3.5 py-2 rounded-xl shadow-2xs">
+            -
           </div>
-          <input id="searchAnggota" oninput="renderMembers()" type="text" placeholder="Cari nama atau no. anggota..."
-            class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm w-full sm:w-64" />
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 border-b">
-                <th class="py-2.5 px-3">No</th>
-                <th class="py-2.5 px-3">Nama Anggota</th>
-                <th class="py-2.5 px-3 text-right">Simp. Pokok</th>
-                <th class="py-2.5 px-3 text-right">Simp. Wajib</th>
-                <th class="py-2.5 px-3 text-right">Simp. Sukarela</th>
-                <th class="py-2.5 px-3 text-right">Dana Solidaritas</th>
-                <th class="py-2.5 px-3 text-right">Saldo Pinjaman</th>
-                <th class="py-2.5 px-3 text-center">Arisan</th>
-              </tr>
-            </thead>
-            <tbody id="memberTableBody" class="divide-y"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 3: ARISAN BULANAN ================= -->
-    <section id="view-arisan" class="hidden space-y-4">
-      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-        <h2 class="text-base font-bold text-slate-800 mb-3">Rekap Penerima & Pelaksanaan Arisan Bulanan</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 border-b">
-                <th class="py-2.5 px-3">Periode</th>
-                <th class="py-2.5 px-3">Tanggal</th>
-                <th class="py-2.5 px-3">Penerima Arisan</th>
-                <th class="py-2.5 px-3 text-right">Total Arisan</th>
-                <th class="py-2.5 px-3 text-right">Uang Makan</th>
-                <th class="py-2.5 px-3">Catatan</th>
-                <th class="py-2.5 px-3 text-center">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="arisanTableBody" class="divide-y"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 4: REKAP SHU & THR ================= -->
-    <section id="view-shu" class="hidden space-y-4">
-      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-        <h2 class="text-base font-bold text-slate-800 mb-1">Daftar Pembagian SHU, THR & Jasa Pengurus</h2>
-        <p class="text-xs text-slate-500 mb-4">Menampilkan rincian alokasi SHU, THR, jasa pengurus, dan total penerimaan per anggota</p>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 border-b">
-                <th class="py-2.5 px-3">No</th>
-                <th class="py-2.5 px-3">Nama Anggota</th>
-                <th class="py-2.5 px-3 text-right">SHU</th>
-                <th class="py-2.5 px-3 text-right">THR</th>
-                <th class="py-2.5 px-3 text-right">Jasa Pengurus</th>
-                <th class="py-2.5 px-3 text-right">Total Terima</th>
-              </tr>
-            </thead>
-            <tbody id="shuTableBody" class="divide-y"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 5: REKAP GABUNGAN BULANAN ================= -->
-    <section id="view-rekap" class="hidden space-y-6">
-      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
-        <div class="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b pb-4">
-          <div>
-            <h2 class="text-base font-bold text-slate-800">Rekap Transaksi Gabungan Bulanan (Simpan Pinjam & Arisan)</h2>
-            <p class="text-xs text-slate-500">Ringkasan bulanan siap cetak atau simpan PDF untuk rapat anggota dan pengawas</p>
+          <div id="connectionBadge" class="bg-white border border-slate-200/80 text-violet-700 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-2xs">
+            Menyinkronkan Sheet...
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="rekapPeriodeSelect" onchange="renderMonthlyRecap()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
-            <button onclick="printMonthlyRecap()" class="bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">
-              Cetak / Simpan PDF Rekap
-            </button>
-          </div>
+          <button onclick="refreshData()"
+            class="bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-2xs transition">
+            Refresh Data
+          </button>
         </div>
+      </header>
 
-        <div id="monthlyRecapPaper" class="space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b pb-3">
-            <div>
-              <p class="text-xs uppercase tracking-wider font-semibold text-emerald-700">Laporan Rekapitulasi Bulanan</p>
-              <h3 class="text-lg font-bold text-slate-900">IKN MAUMERE (Ikatan Keluarga Nubalolo Maumere)</h3>
-              <p class="text-xs text-slate-500">Kegiatan Rutin Bulanan: Simpan Pinjam & Arisan</p>
+      <main class="px-6 pb-8 space-y-6">
+        <!-- Notifikasi -->
+        <div id="alertBox" class="hidden p-4 rounded-2xl text-sm font-medium no-print"></div>
+
+        <!-- ================= TAB 1: DASHBOARD ================= -->
+        <section id="view-dashboard" class="space-y-6">
+          <!-- Baris Atas: 4 Kartu Metrik + Kartu Profil Kanan -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div class="xl:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <!-- Kartu 1: Oranye -->
+              <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-2xs flex flex-col justify-between">
+                <div class="h-24 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 p-3.5 flex items-start justify-end text-white">
+                  <span class="text-xs font-bold bg-white/20 px-2.5 py-1 rounded-lg">SIMPANAN</span>
+                </div>
+                <div class="pt-3 flex items-end justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-semibold text-slate-500">Total Simpanan</p>
+                    <p id="kpiSimpanan" class="text-base font-bold text-slate-900 mt-0.5">Rp 0</p>
+                    <p class="text-[11px] text-slate-400">Pokok + Wajib + Sukarela</p>
+                  </div>
+                  <button onclick="switchTab('anggota')" class="w-7 h-7 rounded-lg bg-orange-50 text-orange-600 font-bold text-xs flex items-center justify-center hover:bg-orange-100">
+                    &gt;
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kartu 2: Ungu -->
+              <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-2xs flex flex-col justify-between">
+                <div class="h-24 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 p-3.5 flex items-start justify-end text-white">
+                  <span class="text-xs font-bold bg-white/20 px-2.5 py-1 rounded-lg">SOLIDARITAS</span>
+                </div>
+                <div class="pt-3 flex items-end justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-semibold text-slate-500">Dana Solidaritas</p>
+                    <p id="kpiSolidaritas" class="text-base font-bold text-slate-900 mt-0.5">Rp 0</p>
+                    <p class="text-[11px] text-slate-400">Dana keluarga anggota</p>
+                  </div>
+                  <button onclick="switchTab('anggota')" class="w-7 h-7 rounded-lg bg-violet-50 text-violet-600 font-bold text-xs flex items-center justify-center hover:bg-violet-100">
+                    &gt;
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kartu 3: Biru -->
+              <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-2xs flex flex-col justify-between">
+                <div class="h-24 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 p-3.5 flex items-start justify-end text-white">
+                  <span class="text-xs font-bold bg-white/20 px-2.5 py-1 rounded-lg">PINJAMAN</span>
+                </div>
+                <div class="pt-3 flex items-end justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-semibold text-slate-500">Saldo Pinjaman</p>
+                    <p id="kpiPinjaman" class="text-base font-bold text-slate-900 mt-0.5">Rp 0</p>
+                    <p class="text-[11px] text-slate-400">Pokok belum lunas</p>
+                  </div>
+                  <button onclick="switchTab('rekap')" class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 font-bold text-xs flex items-center justify-center hover:bg-blue-100">
+                    &gt;
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kartu 4: Merah / Coral -->
+              <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-2xs flex flex-col justify-between">
+                <div class="h-24 rounded-xl bg-gradient-to-br from-rose-500 to-red-500 p-3.5 flex items-start justify-end text-white">
+                  <span class="text-xs font-bold bg-white/20 px-2.5 py-1 rounded-lg">ARISAN</span>
+                </div>
+                <div class="pt-3 flex items-end justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-semibold text-slate-500">Arisan Dapat</p>
+                    <p id="kpiArisan" class="text-base font-bold text-slate-900 mt-0.5">0 / 0</p>
+                    <p class="text-[11px] text-slate-400">Anggota sudah dapat</p>
+                  </div>
+                  <button onclick="switchTab('arisan')" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 font-bold text-xs flex items-center justify-center hover:bg-rose-100">
+                    &gt;
+                  </button>
+                </div>
+              </div>
             </div>
-            <div class="text-left sm:text-right text-sm mt-2 sm:mt-0">
-              <p class="text-xs text-slate-500">Periode Laporan</p>
-              <p id="rekapPeriodeLabel" class="font-bold text-emerald-900">-</p>
+
+            <!-- Kartu Profil Pengurus / Organisasi Kanan Atas -->
+            <div class="xl:col-span-3 bg-white p-5 rounded-2xl border border-slate-100 shadow-2xs flex flex-col items-center justify-center text-center">
+              <div class="w-16 h-16 rounded-full bg-gradient-to-br from-violet-500 to-purple-600 text-white font-bold text-lg flex items-center justify-center shadow-sm mb-3">
+                IKN
+              </div>
+              <p class="text-sm font-bold text-slate-900">Pengurus IKN Maumere</p>
+              <p class="text-xs text-slate-400 mt-0.5">Maumere • Nusa Tenggara Timur</p>
+              <button onclick="switchTab('pengurus')"
+                class="mt-3 px-4 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-semibold transition">
+                Catat Transaksi
+              </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200">
-              <p class="text-xs text-emerald-800">Simpanan & Dana Solidaritas</p>
-              <p id="rkSimpanan" class="text-base font-bold text-emerald-950 mt-0.5">Rp 0</p>
+          <!-- Baris Tengah: Grafik Batang & Ringkasan Periode -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div class="xl:col-span-9 bg-white p-5 rounded-2xl border border-slate-100 shadow-2xs">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-bold text-slate-900">Ringkasan Arus Kas per Kategori</h2>
+                <span class="text-xs text-slate-400">Data Real-time Sheet</span>
+              </div>
+              <canvas id="trxChart" height="115"></canvas>
             </div>
-            <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-200">
-              <p class="text-xs text-amber-800">Angsuran Pokok + Bunga</p>
-              <p id="rkAngsuranBunga" class="text-base font-bold text-amber-950 mt-0.5">Rp 0</p>
-              <p id="rkPinjamanCair" class="text-xs text-amber-700 mt-0.5">Pencairan Pinjaman: Rp 0</p>
-            </div>
-            <div class="p-3.5 rounded-lg bg-teal-50 border border-teal-200">
-              <p class="text-xs text-teal-800">Arisan + Uang Makan</p>
-              <p id="rkArisanMakan" class="text-base font-bold text-teal-950 mt-0.5">Rp 0</p>
-            </div>
-            <div class="p-3.5 rounded-lg bg-slate-100 border border-slate-300">
-              <p class="text-xs text-slate-700">Total Kas Masuk Periode Ini</p>
-              <p id="rkTotalMasuk" class="text-base font-bold text-slate-900 mt-0.5">Rp 0</p>
+
+            <div class="xl:col-span-3 bg-white p-5 rounded-2xl border border-slate-100 shadow-2xs space-y-3">
+              <h2 class="text-sm font-bold text-slate-900">Ringkasan Cepat</h2>
+              <div class="p-3 rounded-xl bg-violet-50/70 border border-violet-100">
+                <p class="text-[11px] text-violet-700 font-medium">Total Anggota Terdaftar</p>
+                <p id="summaryAnggotaCount" class="text-lg font-bold text-slate-900 mt-0.5">0 Anggota</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <p class="text-[11px] text-slate-500 font-medium">Total Transaksi Tercatat</p>
+                <p id="summaryTrxCount" class="text-lg font-bold text-slate-900 mt-0.5">0 Transaksi</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <p class="text-[11px] text-slate-500 font-medium">Bunga Acuan Pinjaman</p>
+                <p class="text-sm font-bold text-violet-700 mt-0.5">1% / Bulan</p>
+              </div>
             </div>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-100 text-slate-700 border-b">
-                  <th class="py-2 px-3">Pos / Komponen</th>
-                  <th class="py-2 px-3 text-right">Jumlah Transaksi</th>
-                  <th class="py-2 px-3 text-right">Nominal (Rp)</th>
-                </tr>
-              </thead>
-              <tbody id="rekapBreakdownBody" class="divide-y"></tbody>
-            </table>
-          </div>
-
-          <div>
-            <h4 class="text-sm font-bold text-slate-800 mb-2">Rincian Transaksi Periode Terpilih</h4>
+          <!-- Baris Bawah: Riwayat Transaksi Terbaru -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-2xs">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <h2 class="text-base font-bold text-slate-900">Transaksi Terbaru</h2>
+              <div class="flex items-center gap-3">
+                <input id="searchTrx" oninput="renderTransactions()" type="text" placeholder="Cari anggota atau jenis..."
+                  class="border border-slate-200 rounded-xl px-3 py-1.5 text-sm w-full sm:w-64 focus:outline-none focus:border-violet-400" />
+                <button onclick="switchTab('rekap')" class="text-xs font-semibold text-violet-600 hover:underline whitespace-nowrap">
+                  Lihat Rekap
+                </button>
+              </div>
+            </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-xs text-left border-collapse">
+              <table class="w-full text-sm text-left border-collapse">
                 <thead>
-                  <tr class="bg-slate-50 text-slate-700 border-b">
-                    <th class="py-2 px-2.5">Tanggal</th>
-                    <th class="py-2 px-2.5">Anggota</th>
-                    <th class="py-2 px-2.5">Jenis Transaksi</th>
-                    <th class="py-2 px-2.5 text-right">Nominal</th>
-                    <th class="py-2 px-2.5">Keterangan</th>
+                  <tr class="text-xs text-slate-400 border-b border-slate-100">
+                    <th class="py-2.5 px-3 font-medium">Anggota</th>
+                    <th class="py-2.5 px-3 font-medium">Periode</th>
+                    <th class="py-2.5 px-3 font-medium">Jenis Transaksi</th>
+                    <th class="py-2.5 px-3 font-medium">Tanggal</th>
+                    <th class="py-2.5 px-3 font-medium text-right">Nominal</th>
+                    <th class="py-2.5 px-3 font-medium text-center">Kwitansi</th>
                   </tr>
                 </thead>
-                <tbody id="rekapDetailBody" class="divide-y"></tbody>
+                <tbody id="trxTableBody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
+        </section>
 
-          <div class="grid grid-cols-2 gap-8 pt-6 text-center text-xs text-slate-600">
-            <div>
-              <p>Mengetahui / Tim Pengawas,</p>
-              <div class="h-14"></div>
-              <p class="border-t border-slate-300 pt-1">( ________________________ )</p>
+        <!-- ================= TAB 2: DATA ANGGOTA ================= -->
+        <section id="view-anggota" class="hidden space-y-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-2xs">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Daftar Saldo Simpanan, Pinjaman & Status Arisan</h2>
+                <p class="text-xs text-slate-400">Transparansi saldo seluruh anggota IKN Maumere</p>
+              </div>
+              <input id="searchAnggota" oninput="renderMembers()" type="text" placeholder="Cari nama atau no. anggota..."
+                class="border border-slate-200 rounded-xl px-3 py-1.5 text-sm w-full sm:w-64 focus:outline-none focus:border-violet-400" />
             </div>
-            <div>
-              <p>Maumere, <span id="rekapTanggalCetak">-</span></p>
-              <p>Pengurus IKN Maumere,</p>
-              <div class="h-12"></div>
-              <p class="border-t border-slate-300 pt-1 font-medium text-slate-800">Pengurus / Bendahara IKN</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 6: INPUT TRANSAKSI (PENGURUS) ================= -->
-    <section id="view-pengurus" class="hidden space-y-6">
-      <div id="pinGate" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm max-w-md mx-auto text-center space-y-3">
-        <h2 class="text-base font-bold text-slate-800">Akses Khusus Pengurus</h2>
-        <p class="text-xs text-slate-500">Masukkan PIN pengurus untuk membuka form pencatatan transaksi simpan pinjam dan arisan.</p>
-        <input id="pinInput" type="password" placeholder="PIN Pengurus" class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-full text-center" />
-        <button onclick="unlockPengurus()" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-semibold py-2 rounded-lg text-sm">
-          Buka Form Pengurus
-        </button>
-      </div>
-
-      <div id="pengurusForms" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <form onsubmit="submitTransaction(event)" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
-          <h2 class="text-base font-bold text-emerald-900">Catat Transaksi Simpan Pinjam</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal</label>
-              <input id="trxTanggal" type="date" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Periode Bulan/Tahun</label>
-              <input id="trxPeriode" type="text" required placeholder="Contoh: Desember 2026" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 border-b border-slate-100 text-xs">
+                    <th class="py-2.5 px-3">No</th>
+                    <th class="py-2.5 px-3">Nama Anggota</th>
+                    <th class="py-2.5 px-3 text-right">Simp. Pokok</th>
+                    <th class="py-2.5 px-3 text-right">Simp. Wajib</th>
+                    <th class="py-2.5 px-3 text-right">Simp. Sukarela</th>
+                    <th class="py-2.5 px-3 text-right">Dana Solidaritas</th>
+                    <th class="py-2.5 px-3 text-right">Saldo Pinjaman</th>
+                    <th class="py-2.5 px-3 text-center">Arisan</th>
+                  </tr>
+                </thead>
+                <tbody id="memberTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
             </div>
           </div>
+        </section>
 
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Anggota</label>
-            <select id="trxAnggota" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></select>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Transaksi</label>
-              <select id="trxJenis" onchange="toggleLoanFields()" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                <option value="Simpanan Wajib">Simpanan Wajib</option>
-                <option value="Simpanan Sukarela">Simpanan Sukarela</option>
-                <option value="Simpanan Pokok">Simpanan Pokok</option>
-                <option value="Dana Keluarga / Solidaritas">Dana Keluarga / Solidaritas</option>
-                <option value="Angsuran Pokok">Angsuran Pokok</option>
-                <option value="Angsuran Bunga">Angsuran Bunga</option>
-                <option value="Pencairan Pinjaman">Pencairan Pinjaman</option>
-                <option value="Pinjaman Kas">Pinjaman Kas</option>
-                <option value="Pelunasan Pinjaman">Pelunasan Pinjaman</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Nominal (Rp)</label>
-              <input id="trxNominal" type="number" min="0" step="100" required placeholder="Contoh: 15000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        <!-- ================= TAB 3: ARISAN BULANAN ================= -->
+        <section id="view-arisan" class="hidden space-y-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-2xs">
+            <h2 class="text-base font-bold text-slate-900 mb-3">Rekap Penerima & Pelaksanaan Arisan Bulanan</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 border-b border-slate-100 text-xs">
+                    <th class="py-2.5 px-3">Periode</th>
+                    <th class="py-2.5 px-3">Tanggal</th>
+                    <th class="py-2.5 px-3">Penerima Arisan</th>
+                    <th class="py-2.5 px-3 text-right">Total Arisan</th>
+                    <th class="py-2.5 px-3 text-right">Uang Makan</th>
+                    <th class="py-2.5 px-3">Catatan</th>
+                    <th class="py-2.5 px-3 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="arisanTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
             </div>
           </div>
+        </section>
 
-          <div id="loanExtra" class="hidden grid grid-cols-2 gap-3 bg-amber-50 p-3 rounded-lg border border-amber-200">
-            <div>
-              <label class="block text-xs font-medium text-amber-900 mb-1">Tenor (Bulan)</label>
-              <input id="trxTenor" type="number" value="10" min="1" max="36" class="w-full border border-amber-300 rounded-lg px-2.5 py-1.5 text-sm bg-white" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-amber-900 mb-1">Bunga / Bulan (%)</label>
-              <input id="trxBunga" type="number" value="1" step="0.1" class="w-full border border-amber-300 rounded-lg px-2.5 py-1.5 text-sm bg-white" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Keterangan</label>
-            <input id="trxKet" type="text" placeholder="Opsional (misal: setoran rapat rutin / angsuran ke-3)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-          </div>
-
-          <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg text-sm">
-            Simpan Transaksi Simpan Pinjam
-          </button>
-        </form>
-
-        <form onsubmit="submitArisan(event)" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
-          <h2 class="text-base font-bold text-teal-900">Catat Kegiatan Arisan Bulanan</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Pertemuan</label>
-              <input id="arsTanggal" type="date" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Periode Arisan</label>
-              <input id="arsPeriode" type="text" required placeholder="Contoh: Desember 2026" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        <!-- ================= TAB 4: REKAP SHU & THR ================= -->
+        <section id="view-shu" class="hidden space-y-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-2xs">
+            <h2 class="text-base font-bold text-slate-900 mb-1">Daftar Pembagian SHU, THR & Jasa Pengurus</h2>
+            <p class="text-xs text-slate-400 mb-4">Rincian alokasi SHU, THR, jasa pengurus, dan total penerimaan per anggota</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 border-b border-slate-100 text-xs">
+                    <th class="py-2.5 px-3">No</th>
+                    <th class="py-2.5 px-3">Nama Anggota</th>
+                    <th class="py-2.5 px-3 text-right">SHU</th>
+                    <th class="py-2.5 px-3 text-right">THR</th>
+                    <th class="py-2.5 px-3 text-right">Jasa Pengurus</th>
+                    <th class="py-2.5 px-3 text-right">Total Terima</th>
+                  </tr>
+                </thead>
+                <tbody id="shuTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
             </div>
           </div>
+        </section>
 
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Penerima / Pemenang Arisan</label>
-            <select id="arsPemenang" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></select>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Total Dana Arisan (Rp)</label>
-              <input id="arsTotal" type="number" min="0" step="100" required placeholder="Contoh: 2250000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        <!-- ================= TAB 5: REKAP GABUNGAN BULANAN ================= -->
+        <section id="view-rekap" class="hidden space-y-6">
+          <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-2xs space-y-4">
+            <div class="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Rekap Transaksi Gabungan Bulanan (Simpan Pinjam & Arisan)</h2>
+                <p class="text-xs text-slate-400">Ringkasan bulanan siap cetak atau simpan PDF untuk rapat anggota dan pengawas</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="rekapPeriodeSelect" onchange="renderMonthlyRecap()" class="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white"></select>
+                <button onclick="printMonthlyRecap()" class="bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">
+                  Cetak / Simpan PDF Rekap
+                </button>
+              </div>
             </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Uang Makan / Konsumsi (Rp)</label>
-              <input id="arsMakan" type="number" min="0" step="100" value="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+
+            <div id="monthlyRecapPaper" class="space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <p class="text-xs uppercase tracking-wider font-semibold text-violet-600">Laporan Rekapitulasi Bulanan</p>
+                  <h3 class="text-lg font-bold text-slate-900">IKN MAUMERE (Ikatan Keluarga Nubalolo Maumere)</h3>
+                  <p class="text-xs text-slate-500">Kegiatan Rutin Bulanan: Simpan Pinjam & Arisan</p>
+                </div>
+                <div class="text-left sm:text-right text-sm mt-2 sm:mt-0">
+                  <p class="text-xs text-slate-400">Periode Laporan</p>
+                  <p id="rekapPeriodeLabel" class="font-bold text-violet-700">-</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100">
+                  <p class="text-xs text-amber-800">Simpanan & Dana Solidaritas</p>
+                  <p id="rkSimpanan" class="text-base font-bold text-slate-900 mt-0.5">Rp 0</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-violet-50/70 border border-violet-100">
+                  <p class="text-xs text-violet-800">Angsuran Pokok + Bunga</p>
+                  <p id="rkAngsuranBunga" class="text-base font-bold text-slate-900 mt-0.5">Rp 0</p>
+                  <p id="rkPinjamanCair" class="text-xs text-violet-600 mt-0.5">Pencairan Pinjaman: Rp 0</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-100">
+                  <p class="text-xs text-sky-800">Arisan + Uang Makan</p>
+                  <p id="rkArisanMakan" class="text-base font-bold text-slate-900 mt-0.5">Rp 0</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-100/80 border border-slate-200">
+                  <p class="text-xs text-slate-600">Total Kas Masuk Periode Ini</p>
+                  <p id="rkTotalMasuk" class="text-base font-bold text-slate-900 mt-0.5">Rp 0</p>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-50 text-slate-600 border-b border-slate-100 text-xs">
+                      <th class="py-2 px-3">Pos / Komponen</th>
+                      <th class="py-2 px-3 text-right">Jumlah Transaksi</th>
+                      <th class="py-2 px-3 text-right">Nominal (Rp)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rekapBreakdownBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+
+              <div>
+                <h4 class="text-sm font-bold text-slate-800 mb-2">Rincian Transaksi Periode Terpilih</h4>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-xs text-left border-collapse">
+                    <thead>
+                      <tr class="bg-slate-50 text-slate-600 border-b border-slate-100">
+                        <th class="py-2 px-2.5">Tanggal</th>
+                        <th class="py-2 px-2.5">Anggota</th>
+                        <th class="py-2 px-2.5">Jenis Transaksi</th>
+                        <th class="py-2 px-2.5 text-right">Nominal</th>
+                        <th class="py-2 px-2.5">Keterangan</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rekapDetailBody" class="divide-y divide-slate-100"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-8 pt-6 text-center text-xs text-slate-600">
+                <div>
+                  <p>Mengetahui / Tim Pengawas,</p>
+                  <div class="h-14"></div>
+                  <p class="border-t border-slate-300 pt-1">( ________________________ )</p>
+                </div>
+                <div>
+                  <p>Maumere, <span id="rekapTanggalCetak">-</span></p>
+                  <p>Pengurus IKN Maumere,</p>
+                  <div class="h-12"></div>
+                  <p class="border-t border-slate-300 pt-1 font-medium text-slate-800">Pengurus / Bendahara IKN</p>
+                </div>
+              </div>
             </div>
           </div>
+        </section>
 
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Catatan Arisan</label>
-            <input id="arsCatatan" type="text" placeholder="Contoh: Rumah tuan rumah / arisan rutin bulanan" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        <!-- ================= TAB 6: INPUT TRANSAKSI (PENGURUS) ================= -->
+        <section id="view-pengurus" class="hidden space-y-6">
+          <div id="pinGate" class="bg-white p-6 rounded-2xl border border-slate-100 shadow-2xs max-w-md mx-auto text-center space-y-3">
+            <h2 class="text-base font-bold text-slate-900">Akses Khusus Pengurus</h2>
+            <p class="text-xs text-slate-500">Masukkan PIN pengurus untuk membuka form pencatatan transaksi simpan pinjam dan arisan.</p>
+            <input id="pinInput" type="password" placeholder="PIN Pengurus" class="border border-slate-200 rounded-xl px-3 py-2 text-sm w-full text-center" />
+            <button onclick="unlockPengurus()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-semibold py-2 rounded-xl text-sm transition">
+              Buka Form Pengurus
+            </button>
           </div>
 
-          <button type="submit" class="w-full bg-teal-700 hover:bg-teal-600 text-white font-semibold py-2.5 rounded-lg text-sm">
-            Simpan Data Arisan Bulanan
-          </button>
-        </form>
-      </div>
-    </section>
-  </main>
+          <div id="pengurusForms" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form onsubmit="submitTransaction(event)" class="bg-white p-6 rounded-2xl border border-slate-100 shadow-2xs space-y-4">
+              <h2 class="text-base font-bold text-slate-900">Catat Transaksi Simpan Pinjam</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal</label>
+                  <input id="trxTanggal" type="date" required class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Periode Bulan/Tahun</label>
+                  <input id="trxPeriode" type="text" required placeholder="Contoh: Desember 2026" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Anggota</label>
+                <select id="trxAnggota" required class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm"></select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Transaksi</label>
+                  <select id="trxJenis" onchange="toggleLoanFields()" required class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm">
+                    <option value="Simpanan Wajib">Simpanan Wajib</option>
+                    <option value="Simpanan Sukarela">Simpanan Sukarela</option>
+                    <option value="Simpanan Pokok">Simpanan Pokok</option>
+                    <option value="Dana Keluarga / Solidaritas">Dana Keluarga / Solidaritas</option>
+                    <option value="Angsuran Pokok">Angsuran Pokok</option>
+                    <option value="Angsuran Bunga">Angsuran Bunga</option>
+                    <option value="Pencairan Pinjaman">Pencairan Pinjaman</option>
+                    <option value="Pinjaman Kas">Pinjaman Kas</option>
+                    <option value="Pelunasan Pinjaman">Pelunasan Pinjaman</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Nominal (Rp)</label>
+                  <input id="trxNominal" type="number" min="0" step="100" required placeholder="Contoh: 15000" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                </div>
+              </div>
+
+              <div id="loanExtra" class="hidden grid grid-cols-2 gap-3 bg-violet-50 p-3 rounded-xl border border-violet-100">
+                <div>
+                  <label class="block text-xs font-medium text-violet-900 mb-1">Tenor (Bulan)</label>
+                  <input id="trxTenor" type="number" value="10" min="1" max="36" class="w-full border border-violet-200 rounded-xl px-2.5 py-1.5 text-sm bg-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-violet-900 mb-1">Bunga / Bulan (%)</label>
+                  <input id="trxBunga" type="number" value="1" step="0.1" class="w-full border border-violet-200 rounded-xl px-2.5 py-1.5 text-sm bg-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Keterangan</label>
+                <input id="trxKet" type="text" placeholder="Opsional (misal: setoran rapat rutin / angsuran ke-3)" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+              </div>
+
+              <button id="btnSubmitTrx" type="submit" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+                Simpan Transaksi Simpan Pinjam
+              </button>
+            </form>
+
+            <form onsubmit="submitArisan(event)" class="bg-white p-6 rounded-2xl border border-slate-100 shadow-2xs space-y-4">
+              <h2 class="text-base font-bold text-slate-900">Catat Kegiatan Arisan Bulanan</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Pertemuan</label>
+                  <input id="arsTanggal" type="date" required class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Periode Arisan</label>
+                  <input id="arsPeriode" type="text" required placeholder="Contoh: Desember 2026" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Penerima / Pemenang Arisan</label>
+                <select id="arsPemenang" required class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm"></select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Total Dana Arisan (Rp)</label>
+                  <input id="arsTotal" type="number" min="0" step="100" required placeholder="Contoh: 2250000" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Uang Makan / Konsumsi (Rp)</label>
+                  <input id="arsMakan" type="number" min="0" step="100" value="0" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Catatan Arisan</label>
+                <input id="arsCatatan" type="text" placeholder="Contoh: Rumah tuan rumah / arisan rutin bulanan" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+              </div>
+
+              <button id="btnSubmitArs" type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+                Simpan Data Arisan Bulanan
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <!-- Modal Kwitansi Bukti Transaksi -->
-  <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
-    <div id="receiptPaper" class="bg-white w-full max-w-lg rounded-xl shadow-xl border border-slate-200 p-6 space-y-4">
-      <div class="flex items-start justify-between border-b pb-3">
+  <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div id="receiptPaper" class="bg-white w-full max-w-lg rounded-2xl shadow-xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-start justify-between border-b border-slate-100 pb-3">
         <div>
-          <p class="text-xs uppercase tracking-wider font-semibold text-emerald-700">Bukti Transaksi Resmi</p>
+          <p class="text-xs uppercase tracking-wider font-semibold text-violet-600">Bukti Transaksi Resmi</p>
           <h3 class="text-lg font-bold text-slate-900">IKN MAUMERE</h3>
           <p class="text-xs text-slate-500">Ikatan Keluarga Nubalolo Maumere • Simpan Pinjam & Arisan</p>
         </div>
@@ -476,7 +608,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-2 text-sm bg-slate-50 p-3.5 rounded-lg border border-slate-100">
+      <div class="grid grid-cols-2 gap-2 text-sm bg-slate-50 p-3.5 rounded-xl border border-slate-100">
         <div class="text-slate-500">Periode</div>
         <div class="font-medium text-slate-800 text-right" id="rcpPeriode">-</div>
 
@@ -484,15 +616,15 @@
         <div class="font-semibold text-slate-900 text-right" id="rcpAnggota">-</div>
 
         <div class="text-slate-500">Jenis Transaksi</div>
-        <div class="font-medium text-emerald-800 text-right" id="rcpJenis">-</div>
+        <div class="font-medium text-violet-700 text-right" id="rcpJenis">-</div>
 
         <div class="text-slate-500">Keterangan</div>
         <div class="text-slate-700 text-right" id="rcpKet">-</div>
       </div>
 
-      <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-lg px-4 py-3">
-        <span class="text-sm font-semibold text-emerald-900">Jumlah / Nominal</span>
-        <span class="text-lg font-bold text-emerald-900" id="rcpNominal">Rp 0</span>
+      <div class="flex items-center justify-between bg-violet-50 border border-violet-200 rounded-xl px-4 py-3">
+        <span class="text-sm font-semibold text-violet-950">Jumlah / Nominal</span>
+        <span class="text-lg font-bold text-violet-950" id="rcpNominal">Rp 0</span>
       </div>
 
       <div class="grid grid-cols-2 gap-6 pt-4 text-center text-xs text-slate-600">
@@ -509,11 +641,11 @@
         </div>
       </div>
 
-      <div class="no-print flex justify-end gap-2 pt-3 border-t">
-        <button onclick="closeReceipt()" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700">
+      <div class="no-print flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <button onclick="closeReceipt()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700">
           Tutup
         </button>
-        <button onclick="window.print()" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-white">
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white">
           Cetak / Simpan PDF
         </button>
       </div>
@@ -521,46 +653,19 @@
   </div>
 
   <script>
-    let state = {
-      anggota: [
-        { No_Anggota: 1, Nama_Anggota: "Bapak Yus Lasar", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 5600146.25, Simpanan_Sukarela: 400000, Dana_Solidaritas: 1518853.75, Saldo_Pinjaman: 6000000, Status_Arisan: "Sudah", SHU: 633816.13, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 733816.13 },
-        { No_Anggota: 2, Nama_Anggota: "Bapak Petrus Lasar", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 5027280.72, Simpanan_Sukarela: 0, Dana_Solidaritas: 1035528.94, Saldo_Pinjaman: 14109000, Status_Arisan: "Sudah", SHU: 205404.39, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 305404.39 },
-        { No_Anggota: 3, Nama_Anggota: "Bapak Tonce Lengari", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 5169545.09, Simpanan_Sukarela: 50000, Dana_Solidaritas: 1133852.91, Saldo_Pinjaman: 6895000, Status_Arisan: "Sudah", SHU: 246853.26, THR: 100000, Jasa_Pengurus: 100000, Total_SHU_THR: 446853.26 },
-        { No_Anggota: 4, Nama_Anggota: "Bapak Hendrikus Monteiro", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 4640147.42, Simpanan_Sukarela: 250000, Dana_Solidaritas: 2184852.58, Saldo_Pinjaman: 8800000, Status_Arisan: "Sudah", SHU: 441981.78, THR: 100000, Jasa_Pengurus: 100000, Total_SHU_THR: 641981.78 },
-        { No_Anggota: 5, Nama_Anggota: "Bapak Joni Lengari", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 4351147.3, Simpanan_Sukarela: 350000, Dana_Solidaritas: 1387852.7, Saldo_Pinjaman: 0, Status_Arisan: "Sudah", SHU: 194082.43, THR: 100000, Jasa_Pengurus: 200000, Total_SHU_THR: 494082.43 },
-        { No_Anggota: 6, Nama_Anggota: "Nona Avi Monteiro", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 4773146.99, Simpanan_Sukarela: 500000, Dana_Solidaritas: 1923853.01, Saldo_Pinjaman: 5630000, Status_Arisan: "Sudah", SHU: 447191.23, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 547191.23 },
-        { No_Anggota: 7, Nama_Anggota: "Bapak Hendrikus Lasar", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 5069448.52, Simpanan_Sukarela: 485000, Dana_Solidaritas: 1561551.48, Saldo_Pinjaman: 0, Status_Arisan: "Sudah", SHU: 264450.6, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 364450.6 },
-        { No_Anggota: 8, Nama_Anggota: "Bapak Ben Lewuras", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 4433269.64, Simpanan_Sukarela: 500000, Dana_Solidaritas: 1536551.48, Saldo_Pinjaman: 0, Status_Arisan: "Sudah", SHU: 231883.31, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 331883.31 },
-        { No_Anggota: 9, Nama_Anggota: "Bapak Sebastianus Lengari", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 3800147.61, Simpanan_Sukarela: 0, Dana_Solidaritas: 1088852.39, Saldo_Pinjaman: 6550000, Status_Arisan: "Sudah", SHU: 165814.99, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 265814.99 },
-        { No_Anggota: 10, Nama_Anggota: "Bapak Lukas Lengari", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 3906982.36, Simpanan_Sukarela: 355000, Dana_Solidaritas: 1353017.64, Saldo_Pinjaman: 1000000, Status_Arisan: "Sudah", SHU: 338979.73, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 438979.73 },
-        { No_Anggota: 11, Nama_Anggota: "Bapak Yoseph Lasar", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 3978020.08, Simpanan_Sukarela: 300000, Dana_Solidaritas: 1209155.92, Saldo_Pinjaman: 0, Status_Arisan: "Sudah", SHU: 157894.72, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 257894.72 },
-        { No_Anggota: 12, Nama_Anggota: "Bapak Stanis Lasar", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 3963147.69, Simpanan_Sukarela: 0, Dana_Solidaritas: 853852.31, Saldo_Pinjaman: 6500000, Status_Arisan: "Belum", SHU: 196861.79, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 296861.79 },
-        { No_Anggota: 13, Nama_Anggota: "Bapak Karolus Lengari", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 3014164.32, Simpanan_Sukarela: 0, Dana_Solidaritas: 828851.68, Saldo_Pinjaman: 7080000, Status_Arisan: "Belum", SHU: 95700.7, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 195700.7 },
-        { No_Anggota: 14, Nama_Anggota: "Mama Lusia", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 2566194.36, Simpanan_Sukarela: 130000, Dana_Solidaritas: 859805.64, Saldo_Pinjaman: 4775000, Status_Arisan: "Belum", SHU: 204522.1, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 304522.1 },
-        { No_Anggota: 15, Nama_Anggota: "Bapak Andris Lengari", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 1210157.15, Simpanan_Sukarela: 0, Dana_Solidaritas: 1118842.85, Saldo_Pinjaman: 9750000, Status_Arisan: "Belum", SHU: 32988.73, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 132988.73 },
-        { No_Anggota: 16, Nama_Anggota: "Mama Agnes", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 1963500, Simpanan_Sukarela: 0, Dana_Solidaritas: 741500, Saldo_Pinjaman: 0, Status_Arisan: "Belum", SHU: 39087.16, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 139087.16 },
-        { No_Anggota: 17, Nama_Anggota: "Bapak Donatus Suban", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 1775000, Simpanan_Sukarela: 0, Dana_Solidaritas: 765000, Saldo_Pinjaman: 12750000, Status_Arisan: "Belum", SHU: 204545.49, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 304545.49 },
-        { No_Anggota: 18, Nama_Anggota: "Bpk Yance/Mama Ose", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 2410000, Simpanan_Sukarela: 500000, Dana_Solidaritas: 685000, Saldo_Pinjaman: 0, Status_Arisan: "Belum", SHU: 71140.12, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 171140.12 },
-        { No_Anggota: 19, Nama_Anggota: "Bapak Kanis Lasar", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 1750000, Simpanan_Sukarela: 0, Dana_Solidaritas: 615000, Saldo_Pinjaman: 0, Status_Arisan: "Belum", SHU: 30034.83, THR: 100000, Jasa_Pengurus: 200000, Total_SHU_THR: 330034.83 },
-        { No_Anggota: 20, Nama_Anggota: "Bapak Karmel Lasar", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 1280000, Simpanan_Sukarela: 200000, Dana_Solidaritas: 545000, Saldo_Pinjaman: 9750000, Status_Arisan: "Belum", SHU: 89890.37, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 189890.37 },
-        { No_Anggota: 21, Nama_Anggota: "Ibu Meri K.Ona", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 1140000, Simpanan_Sukarela: 80000, Dana_Solidaritas: 515000, Saldo_Pinjaman: 2145200, Status_Arisan: "Belum", SHU: 21138.7, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 121138.7 },
-        { No_Anggota: 22, Nama_Anggota: "Bapak Matias Lewa", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 3426000, Simpanan_Sukarela: 0, Dana_Solidaritas: 580000, Saldo_Pinjaman: 4650000, Status_Arisan: "Belum", SHU: 84720.18, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 184720.18 },
-        { No_Anggota: 23, Nama_Anggota: "Ibu Yuliana Leni Lengari", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 2200000, Simpanan_Sukarela: 0, Dana_Solidaritas: 540000, Saldo_Pinjaman: 7610000, Status_Arisan: "Belum", SHU: 87848.77, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 187848.77 },
-        { No_Anggota: 24, Nama_Anggota: "Bapak Mikael Tukan", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 1280000, Simpanan_Sukarela: 0, Dana_Solidaritas: 560000, Saldo_Pinjaman: 310000, Status_Arisan: "Belum", SHU: 106624.94, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 206624.94 },
-        { No_Anggota: 25, Nama_Anggota: "Bapak Polikarpus L. Tukan", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 1140000, Simpanan_Sukarela: 0, Dana_Solidaritas: 535000, Saldo_Pinjaman: 0, Status_Arisan: "Belum", SHU: 273287.56, THR: 100000, Jasa_Pengurus: 200000, Total_SHU_THR: 573287.56 },
-        { No_Anggota: 26, Nama_Anggota: "Bapak Bernardus Lasar", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 975000, Simpanan_Sukarela: 0, Dana_Solidaritas: 480000, Saldo_Pinjaman: 0, Status_Arisan: "Belum", SHU: 11664.44, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 111664.44 },
-        { No_Anggota: 27, Nama_Anggota: "Bapak Vansa Lasar", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 840000, Simpanan_Sukarela: 0, Dana_Solidaritas: 420000, Saldo_Pinjaman: 3965900, Status_Arisan: "Belum", SHU: 10194.08, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 110194.08 },
-        { No_Anggota: 28, Nama_Anggota: "Ibu Anye Tukan", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 885000, Simpanan_Sukarela: 0, Dana_Solidaritas: 470000, Saldo_Pinjaman: 2100000, Status_Arisan: "Belum", SHU: 45264.4, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 145264.4 },
-        { No_Anggota: 29, Nama_Anggota: "Bapak Tonce Ruing", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 810000, Simpanan_Sukarela: 0, Dana_Solidaritas: 435000, Saldo_Pinjaman: 0, Status_Arisan: "Belum", SHU: 8636.36, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 108636.36 },
-        { No_Anggota: 30, Nama_Anggota: "Linda Lasar", Status: "Aktif", Simpanan_Pokok: 50000, Simpanan_Wajib: 30000, Simpanan_Sukarela: 0, Dana_Solidaritas: 20000, Saldo_Pinjaman: 0, Status_Arisan: "Belum", SHU: 51.5, THR: 100000, Jasa_Pengurus: 0, Total_SHU_THR: 100051.5 }
-      ],
-      transaksi: [
-        { ID_Transaksi: "TRX-20261115-01", Tanggal: "2026-11-15", Periode: "November 2026", Nama_Anggota: "Bapak Yus Lasar", Jenis_Transaksi: "Simpanan Wajib", Nominal: 15000, Keterangan: "Setoran rutin bulanan" },
-        { ID_Transaksi: "TRX-20261115-02", Tanggal: "2026-11-15", Periode: "November 2026", Nama_Anggota: "Bapak Yus Lasar", Jenis_Transaksi: "Angsuran Bunga", Nominal: 60000, Keterangan: "Bunga pinjaman 1%" }
-      ],
-      arisan: [
-        { ID_Arisan: "ARS-20261115-01", Periode: "November 2026", Tanggal_Pertemuan: "2026-11-15", Pemenang_Nama: "Bapak Yoseph Lasar", Total_Terkumpul: 2250000, Uang_Makan: 600000, Catatan: "Pertemuan rutin bulanan Maumere" }
-      ]
+    const state = {
+      anggota: [],
+      transaksi: [],
+      arisan: []
+    };
+
+    const TAB_TITLES = {
+      dashboard: "Dashboard",
+      anggota: "Data Anggota",
+      arisan: "Arisan Bulanan",
+      shu: "Rekap SHU & THR",
+      rekap: "Rekap Bulanan",
+      pengurus: "Input Transaksi"
     };
 
     let chartInstance = null;
@@ -572,24 +677,46 @@
         maximumFractionDigits: 0
       }).format(Number(val || 0));
 
+    function setTodayPill() {
+      const formatted = new Intl.DateTimeFormat("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(new Date());
+      document.getElementById("todayPill").textContent = formatted;
+    }
+
+    function setConnectionStatus(ok, label) {
+      const badge = document.getElementById("connectionBadge");
+      if (ok) {
+        badge.textContent = label || "Terhubung ke Google Sheets";
+        badge.className = "bg-white border border-violet-200 text-violet-700 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-2xs";
+      } else {
+        badge.textContent = label || "Gagal Sinkron Sheet";
+        badge.className = "bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-2xs";
+      }
+    }
+
     function showAlert(msg, isError = false) {
       const box = document.getElementById("alertBox");
       box.textContent = msg;
-      box.className = `no-print p-4 rounded-xl text-sm font-medium ${
-        isError ? "bg-red-100 text-red-800 border border-red-200" : "bg-emerald-100 text-emerald-900 border border-emerald-200"
+      box.className = `no-print p-4 rounded-2xl text-sm font-medium ${
+        isError ? "bg-red-50 text-red-800 border border-red-200" : "bg-violet-50 text-violet-900 border border-violet-200"
       }`;
       box.classList.remove("hidden");
-      setTimeout(() => box.classList.add("hidden"), 4500);
+      setTimeout(() => box.classList.add("hidden"), 5000);
     }
 
     function switchTab(tab) {
+      document.getElementById("pageTitle").textContent = TAB_TITLES[tab] || "Dashboard";
       ["dashboard", "anggota", "arisan", "shu", "rekap", "pengurus"].forEach((t) => {
         document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
         const btn = document.getElementById(`tab-${t}`);
         if (t === tab) {
-          btn.className = "tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-800 text-white whitespace-nowrap";
+          btn.className = "tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-violet-50 text-violet-700 transition";
         } else {
-          btn.className = "tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap";
+          btn.className = "tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition";
         }
       });
       if (tab === "rekap") renderMonthlyRecap();
@@ -616,8 +743,8 @@
       const opts = state.anggota
         .map((a) => `<option value="${a.No_Anggota}">${a.No_Anggota} — ${a.Nama_Anggota}</option>`)
         .join("");
-      document.getElementById("trxAnggota").innerHTML = opts;
-      document.getElementById("arsPemenang").innerHTML = opts;
+      document.getElementById("trxAnggota").innerHTML = opts || `<option value="">Memuat anggota...</option>`;
+      document.getElementById("arsPemenang").innerHTML = opts || `<option value="">Memuat anggota...</option>`;
     }
 
     function renderKPIs() {
@@ -633,6 +760,9 @@
       document.getElementById("kpiSolidaritas").textContent = fmtRp(totalSolidaritas);
       document.getElementById("kpiPinjaman").textContent = fmtRp(totalPinjaman);
       document.getElementById("kpiArisan").textContent = `${sudahArisan} / ${state.anggota.length}`;
+
+      document.getElementById("summaryAnggotaCount").textContent = `${state.anggota.length} Anggota`;
+      document.getElementById("summaryTrxCount").textContent = `${state.transaksi.length} Transaksi`;
     }
 
     function renderMembers() {
@@ -641,21 +771,21 @@
         .filter((a) => String(a.Nama_Anggota).toLowerCase().includes(q) || String(a.No_Anggota).includes(q))
         .map(
           (a) => `
-          <tr class="hover:bg-slate-50">
+          <tr class="hover:bg-slate-50/80">
             <td class="py-2.5 px-3">${a.No_Anggota}</td>
-            <td class="py-2.5 px-3 font-medium text-slate-900">${a.Nama_Anggota}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">${a.Nama_Anggota}</td>
             <td class="py-2.5 px-3 text-right">${fmtRp(a.Simpanan_Pokok)}</td>
             <td class="py-2.5 px-3 text-right">${fmtRp(a.Simpanan_Wajib)}</td>
             <td class="py-2.5 px-3 text-right">${fmtRp(a.Simpanan_Sukarela)}</td>
             <td class="py-2.5 px-3 text-right">${fmtRp(a.Dana_Solidaritas)}</td>
-            <td class="py-2.5 px-3 text-right font-semibold ${Number(a.Saldo_Pinjaman) > 0 ? "text-amber-700" : "text-slate-600"}">
+            <td class="py-2.5 px-3 text-right font-semibold ${Number(a.Saldo_Pinjaman) > 0 ? "text-amber-600" : "text-slate-600"}">
               ${fmtRp(a.Saldo_Pinjaman)}
             </td>
             <td class="py-2.5 px-3 text-center">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${
                 String(a.Status_Arisan).toLowerCase() === "sudah"
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-slate-100 text-slate-600"
+                  ? "bg-violet-50 text-violet-700"
+                  : "bg-slate-100 text-slate-500"
               }">${a.Status_Arisan || "Belum"}</span>
             </td>
           </tr>
@@ -663,7 +793,7 @@
         )
         .join("");
       document.getElementById("memberTableBody").innerHTML =
-        rows || `<tr><td colspan="8" class="py-4 text-center text-slate-400">Tidak ada data anggota cocok.</td></tr>`;
+        rows || `<tr><td colspan="8" class="py-4 text-center text-slate-400">Belum ada data anggota dari Google Sheets.</td></tr>`;
     }
 
     function renderTransactions() {
@@ -681,15 +811,18 @@
       const rows = filtered
         .map(
           ({ t, idx }) => `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-3 whitespace-nowrap">${String(t.Tanggal || "").slice(0, 10)}</td>
-            <td class="py-2.5 px-3">${t.Periode || "-"}</td>
-            <td class="py-2.5 px-3 font-medium">${t.Nama_Anggota || "-"}</td>
-            <td class="py-2.5 px-3">${t.Jenis_Transaksi || "-"}</td>
-            <td class="py-2.5 px-3 text-right font-semibold text-emerald-800">${fmtRp(t.Nominal)}</td>
-            <td class="py-2.5 px-3 text-slate-500">${t.Keterangan || "-"}</td>
-            <td class="py-2.5 px-3 text-center">
-              <button onclick="openReceipt(${idx})" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold">
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-3 font-semibold text-slate-900">${t.Nama_Anggota || "-"}</td>
+            <td class="py-3 px-3 text-slate-600">${t.Periode || "-"}</td>
+            <td class="py-3 px-3">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-700">
+                ${t.Jenis_Transaksi || "-"}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-slate-500 whitespace-nowrap">${String(t.Tanggal || "").slice(0, 10)}</td>
+            <td class="py-3 px-3 text-right font-bold text-slate-900">${fmtRp(t.Nominal)}</td>
+            <td class="py-3 px-3 text-center">
+              <button onclick="openReceipt(${idx})" class="px-3 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-semibold">
                 Kwitansi
               </button>
             </td>
@@ -698,22 +831,22 @@
         )
         .join("");
       document.getElementById("trxTableBody").innerHTML =
-        rows || `<tr><td colspan="7" class="py-4 text-center text-slate-400">Belum ada transaksi tercatat.</td></tr>`;
+        rows || `<tr><td colspan="6" class="py-4 text-center text-slate-400">Belum ada transaksi tercatat di Google Sheets.</td></tr>`;
     }
 
     function renderArisan() {
       const rows = state.arisan
         .map(
           (a, idx) => `
-          <tr class="hover:bg-slate-50">
+          <tr class="hover:bg-slate-50/80">
             <td class="py-2.5 px-3 font-medium">${a.Periode || "-"}</td>
             <td class="py-2.5 px-3 whitespace-nowrap">${String(a.Tanggal_Pertemuan || "").slice(0, 10) || "-"}</td>
-            <td class="py-2.5 px-3 font-semibold text-teal-800">${a.Pemenang_Nama || "-"}</td>
+            <td class="py-2.5 px-3 font-semibold text-violet-700">${a.Pemenang_Nama || "-"}</td>
             <td class="py-2.5 px-3 text-right font-semibold">${fmtRp(a.Total_Terkumpul)}</td>
             <td class="py-2.5 px-3 text-right">${fmtRp(a.Uang_Makan)}</td>
             <td class="py-2.5 px-3 text-slate-500">${a.Catatan || "-"}</td>
             <td class="py-2.5 px-3 text-center">
-              <button onclick="openArisanReceipt(${idx})" class="px-2.5 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold">
+              <button onclick="openArisanReceipt(${idx})" class="px-2.5 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-semibold">
                 Kwitansi
               </button>
             </td>
@@ -722,25 +855,26 @@
         )
         .join("");
       document.getElementById("arisanTableBody").innerHTML =
-        rows || `<tr><td colspan="7" class="py-4 text-center text-slate-400">Belum ada data arisan.</td></tr>`;
+        rows || `<tr><td colspan="7" class="py-4 text-center text-slate-400">Belum ada data arisan di Google Sheets.</td></tr>`;
     }
 
     function renderSHU() {
       const rows = state.anggota
         .map(
           (a) => `
-          <tr class="hover:bg-slate-50">
+          <tr class="hover:bg-slate-50/80">
             <td class="py-2.5 px-3">${a.No_Anggota}</td>
-            <td class="py-2.5 px-3 font-medium text-slate-900">${a.Nama_Anggota}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">${a.Nama_Anggota}</td>
             <td class="py-2.5 px-3 text-right">${fmtRp(a.SHU)}</td>
             <td class="py-2.5 px-3 text-right">${fmtRp(a.THR)}</td>
             <td class="py-2.5 px-3 text-right">${fmtRp(a.Jasa_Pengurus)}</td>
-            <td class="py-2.5 px-3 text-right font-bold text-emerald-800">${fmtRp(a.Total_SHU_THR)}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-violet-700">${fmtRp(a.Total_SHU_THR)}</td>
           </tr>
         `
         )
         .join("");
-      document.getElementById("shuTableBody").innerHTML = rows;
+      document.getElementById("shuTableBody").innerHTML =
+        rows || `<tr><td colspan="6" class="py-4 text-center text-slate-400">Belum ada data SHU & THR.</td></tr>`;
     }
 
     function getAvailablePeriodes() {
@@ -751,7 +885,7 @@
       state.arisan.forEach((a) => {
         if (a.Periode) set.add(String(a.Periode).trim());
       });
-      if (set.size === 0) set.add("November 2026");
+      if (set.size === 0) set.add("Desember 2026");
       return Array.from(set);
     }
 
@@ -917,177 +1051,3 @@
       const ctx = document.getElementById("trxChart").getContext("2d");
       if (chartInstance) chartInstance.destroy();
       chartInstance = new Chart(ctx, {
-        type: "bar",
-        data: {
-          labels: labels.length ? labels : ["Belum Ada Transaksi"],
-          datasets: [
-            {
-              label: "Total Nominal (Rp)",
-              data: values.length ? values : [0],
-              backgroundColor: "#047857",
-              borderRadius: 6
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          plugins: { legend: { display: false } }
-        }
-      });
-    }
-
-    async function refreshData() {
-      if (!CONFIG.APPS_SCRIPT_URL) {
-        renderAll();
-        return;
-      }
-      try {
-        const res = await fetch(`${CONFIG.APPS_SCRIPT_URL}?action=dashboard`);
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.message);
-        state.anggota = json.anggota && json.anggota.length ? json.anggota : state.anggota;
-        state.transaksi = json.transaksi || [];
-        state.arisan = json.arisan || [];
-        populateMemberSelects();
-        renderAll();
-        showAlert("Data berhasil disinkronkan dari Google Sheets.");
-      } catch (err) {
-        showAlert("Gagal memuat dari Google Sheets: " + err.message, true);
-        renderAll();
-      }
-    }
-
-    async function submitTransaction(e) {
-      e.preventDefault();
-      const noAnggota = Number(document.getElementById("trxAnggota").value);
-      const member = state.anggota.find((a) => Number(a.No_Anggota) === noAnggota);
-      const payload = {
-        action: "addTransaction",
-        tanggal: document.getElementById("trxTanggal").value,
-        periode: document.getElementById("trxPeriode").value,
-        noAnggota,
-        namaAnggota: member ? member.Nama_Anggota : "",
-        jenisTransaksi: document.getElementById("trxJenis").value,
-        nominal: Number(document.getElementById("trxNominal").value),
-        tenorBulan: Number(document.getElementById("trxTenor").value || 10),
-        bungaPersen: Number(document.getElementById("trxBunga").value || 1),
-        keterangan: document.getElementById("trxKet").value
-      };
-
-      if (CONFIG.APPS_SCRIPT_URL) {
-        try {
-          const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
-            method: "POST",
-            body: JSON.stringify(payload)
-          });
-          const json = await res.json();
-          if (!json.ok) throw new Error(json.message);
-          await refreshData();
-          showAlert("Transaksi tersimpan ke Google Sheets.");
-          e.target.reset();
-          document.getElementById("trxTanggal").value = new Date().toISOString().slice(0, 10);
-          return;
-        } catch (err) {
-          showAlert("Gagal mengirim ke Google Sheets: " + err.message, true);
-          return;
-        }
-      }
-
-      state.transaksi.unshift({
-        ID_Transaksi: "TRX-" + Date.now(),
-        Tanggal: payload.tanggal,
-        Periode: payload.periode,
-        Nama_Anggota: payload.namaAnggota,
-        Jenis_Transaksi: payload.jenisTransaksi,
-        Nominal: payload.nominal,
-        Keterangan: payload.keterangan
-      });
-      if (member) {
-        if (payload.jenisTransaksi === "Simpanan Wajib") member.Simpanan_Wajib += payload.nominal;
-        if (payload.jenisTransaksi === "Simpanan Sukarela") member.Simpanan_Sukarela += payload.nominal;
-        if (payload.jenisTransaksi === "Simpanan Pokok") member.Simpanan_Pokok += payload.nominal;
-        if (payload.jenisTransaksi === "Dana Keluarga / Solidaritas") member.Dana_Solidaritas += payload.nominal;
-        if (payload.jenisTransaksi === "Pencairan Pinjaman" || payload.jenisTransaksi === "Pinjaman Kas")
-          member.Saldo_Pinjaman += payload.nominal;
-        if (payload.jenisTransaksi === "Angsuran Pokok" || payload.jenisTransaksi === "Pelunasan Pinjaman")
-          member.Saldo_Pinjaman = Math.max(0, member.Saldo_Pinjaman - payload.nominal);
-      }
-      renderAll();
-      e.target.reset();
-      document.getElementById("trxTanggal").value = new Date().toISOString().slice(0, 10);
-      showAlert("Transaksi dicatat (mode lokal).");
-    }
-
-    async function submitArisan(e) {
-      e.preventDefault();
-      const noAnggota = Number(document.getElementById("arsPemenang").value);
-      const member = state.anggota.find((a) => Number(a.No_Anggota) === noAnggota);
-      const payload = {
-        action: "addArisan",
-        tanggal: document.getElementById("arsTanggal").value,
-        periode: document.getElementById("arsPeriode").value,
-        pemenangNo: noAnggota,
-        pemenangNama: member ? member.Nama_Anggota : "",
-        totalTerkumpul: Number(document.getElementById("arsTotal").value),
-        uangMakan: Number(document.getElementById("arsMakan").value || 0),
-        catatan: document.getElementById("arsCatatan").value
-      };
-
-      if (CONFIG.APPS_SCRIPT_URL) {
-        try {
-          const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
-            method: "POST",
-            body: JSON.stringify(payload)
-          });
-          const json = await res.json();
-          if (!json.ok) throw new Error(json.message);
-          await refreshData();
-          showAlert("Data arisan tersimpan ke Google Sheets.");
-          e.target.reset();
-          document.getElementById("arsTanggal").value = new Date().toISOString().slice(0, 10);
-          return;
-        } catch (err) {
-          showAlert("Gagal menyimpan arisan: " + err.message, true);
-          return;
-        }
-      }
-
-      state.arisan.unshift({
-        ID_Arisan: "ARS-" + Date.now(),
-        Periode: payload.periode,
-        Tanggal_Pertemuan: payload.tanggal,
-        Pemenang_Nama: payload.pemenangNama,
-        Total_Terkumpul: payload.totalTerkumpul,
-        Uang_Makan: payload.uangMakan,
-        Catatan: payload.catatan
-      });
-      if (member) member.Status_Arisan = "Sudah";
-      renderAll();
-      e.target.reset();
-      document.getElementById("arsTanggal").value = new Date().toISOString().slice(0, 10);
-      showAlert("Data arisan dicatat (mode lokal).");
-    }
-
-    function renderAll() {
-      renderKPIs();
-      renderMembers();
-      renderTransactions();
-      renderArisan();
-      renderSHU();
-      renderMonthlyRecap();
-      renderChart();
-    }
-
-    if (CONFIG.APPS_SCRIPT_URL) {
-      const badge = document.getElementById("modeBadge");
-      badge.textContent = "Terhubung ke Google Sheets";
-      badge.className = "text-xs px-3 py-1.5 rounded-full bg-emerald-400/20 text-emerald-100 border border-emerald-300/30";
-    }
-    const today = new Date().toISOString().slice(0, 10);
-    document.getElementById("trxTanggal").value = today;
-    document.getElementById("arsTanggal").value = today;
-    populateMemberSelects();
-    refreshData();
-  </script>
-</body>
-</html>
