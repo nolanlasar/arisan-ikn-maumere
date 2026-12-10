@@ -1051,3 +1051,148 @@
       const ctx = document.getElementById("trxChart").getContext("2d");
       if (chartInstance) chartInstance.destroy();
       chartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: labels.length ? labels : ["Belum Ada Transaksi"],
+          datasets: [
+            {
+              label: "Total Nominal (Rp)",
+              data: values.length ? values : [0],
+              backgroundColor: "#7C5DFA",
+              borderRadius: 10,
+              barThickness: 28
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: "#F1F5F9" }
+            },
+            x: {
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    async function refreshData() {
+      setConnectionStatus(true, "Menyinkronkan Sheet...");
+      try {
+        const res = await fetch(`${CONFIG.APPS_SCRIPT_URL}?action=dashboard`);
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.message || "Respon Apps Script tidak valid.");
+        state.anggota = Array.isArray(json.anggota) ? json.anggota : [];
+        state.transaksi = Array.isArray(json.transaksi) ? json.transaksi : [];
+        state.arisan = Array.isArray(json.arisan) ? json.arisan : [];
+        populateMemberSelects();
+        renderAll();
+        setConnectionStatus(true, "Terhubung ke Google Sheets");
+      } catch (err) {
+        setConnectionStatus(false, "Gagal Sinkron Sheet");
+        renderAll();
+        showAlert("Gagal memuat data dari Google Sheets: " + err.message, true);
+      }
+    }
+
+    async function submitTransaction(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitTrx");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan ke Google Sheets...";
+
+      const noAnggota = Number(document.getElementById("trxAnggota").value);
+      const member = state.anggota.find((a) => Number(a.No_Anggota) === noAnggota);
+      const payload = {
+        action: "addTransaction",
+        tanggal: document.getElementById("trxTanggal").value,
+        periode: document.getElementById("trxPeriode").value,
+        noAnggota,
+        namaAnggota: member ? member.Nama_Anggota : "",
+        jenisTransaksi: document.getElementById("trxJenis").value,
+        nominal: Number(document.getElementById("trxNominal").value),
+        tenorBulan: Number(document.getElementById("trxTenor").value || 10),
+        bungaPersen: Number(document.getElementById("trxBunga").value || 1),
+        keterangan: document.getElementById("trxKet").value
+      };
+
+      try {
+        const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.message || "Gagal menyimpan transaksi.");
+        await refreshData();
+        e.target.reset();
+        document.getElementById("trxTanggal").value = new Date().toISOString().slice(0, 10);
+        toggleLoanFields();
+        showAlert("Transaksi tersimpan ke Google Sheets.");
+      } catch (err) {
+        showAlert("Gagal menyimpan transaksi: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan Transaksi Simpan Pinjam";
+      }
+    }
+
+    async function submitArisan(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitArs");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan ke Google Sheets...";
+
+      const noAnggota = Number(document.getElementById("arsPemenang").value);
+      const member = state.anggota.find((a) => Number(a.No_Anggota) === noAnggota);
+      const payload = {
+        action: "addArisan",
+        tanggal: document.getElementById("arsTanggal").value,
+        periode: document.getElementById("arsPeriode").value,
+        pemenangNo: noAnggota,
+        pemenangNama: member ? member.Nama_Anggota : "",
+        totalTerkumpul: Number(document.getElementById("arsTotal").value),
+        uangMakan: Number(document.getElementById("arsMakan").value || 0),
+        catatan: document.getElementById("arsCatatan").value
+      };
+
+      try {
+        const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.message || "Gagal menyimpan data arisan.");
+        await refreshData();
+        e.target.reset();
+        document.getElementById("arsTanggal").value = new Date().toISOString().slice(0, 10);
+        showAlert("Data arisan tersimpan ke Google Sheets.");
+      } catch (err) {
+        showAlert("Gagal menyimpan arisan: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan Data Arisan Bulanan";
+      }
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderMembers();
+      renderTransactions();
+      renderArisan();
+      renderSHU();
+      renderMonthlyRecap();
+      renderChart();
+    }
+
+    setTodayPill();
+    const today = new Date().toISOString().slice(0, 10);
+    document.getElementById("trxTanggal").value = today;
+    document.getElementById("arsTanggal").value = today;
+    refreshData();
+  </script>
+</body>
+</html>
