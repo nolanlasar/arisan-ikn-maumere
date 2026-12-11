@@ -82,6 +82,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;text-
  <section id="v-data" class="hide card">
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
    <select id="ds" onchange="muatData()" style="max-width:220px;margin:0"></select>
+   <select id="dj" onchange="renderData()" class="hide" style="max-width:220px;margin:0"><option value="">Semua Jenis Simpanan</option></select>
    <select id="da" onchange="renderData()" style="max-width:220px;margin:0"><option value="">Semua Anggota</option></select>
    <input id="dt1" type="date" onchange="renderData()" title="Dari Tanggal" style="max-width:160px;margin:0">
    <input id="dt2" type="date" onchange="renderData()" title="Sampai Tanggal" style="max-width:160px;margin:0">
@@ -427,20 +428,51 @@ async function simpan(){try{
  await api('tambah',{sheet,rows:[row]});toast('Tersimpan');$('ik').value=''}catch(e){toast(e.message)}
 }
 
+const JENIS_SIMPANAN=['Simpanan Wajib','Dana Solidaritas','Simpanan Pokok','Simpanan Sukarela','Dana HUT'];
+
+function isiOpsiJenisSimpanan(rows){
+ const found=new Set(JENIS_SIMPANAN);
+ (rows||[]).forEach(o=>{
+  Object.entries(o).forEach(([k,v])=>{
+   if(/simpanan|jenis|ket/i.test(k)&&v){
+    JENIS_SIMPANAN.forEach(js=>{if(String(v).toLowerCase().includes(js.toLowerCase()))found.add(js)});
+   }
+  });
+ });
+ const prev=$('dj').value;
+ $('dj').innerHTML='<option value="">Semua Jenis Simpanan</option>'+[...found].map(j=>`<option value="${esc(j)}">${esc(j)}</option>`).join('');
+ if(prev && [...found].includes(prev))$('dj').value=prev;
+}
+
+function cocokJenisSimpanan(o,jFilter){
+ if(!jFilter)return true;
+ const target=jFilter.toLowerCase();
+ const khusus=Object.entries(o).filter(([k])=>/simpanan|jenis|sumber|keterangan|ket|catatan/i.test(k));
+ if(khusus.some(([,v])=>String(v||'').toLowerCase().includes(target)))return true;
+ return Object.values(o).some(v=>String(v||'').toLowerCase().includes(target));
+}
+
 async function muatData(){
  const s=$('ds').value;
+ const isPinj=s==='Pinjaman';
+ $('dj').classList.toggle('hide',!isPinj);
+ if(!isPinj)$('dj').value='';
  $('dt').innerHTML='<p>Memuat data...</p>';
  $('data-ringkasan').innerHTML='';
  DATA_RAW=await api('list',{sheet:s});
+ if(isPinj)isiOpsiJenisSimpanan(DATA_RAW);
  renderData();
 }
 
 function getFilteredData(){
  if(!DATA_RAW||!DATA_RAW.length)return [];
+ const s=$('ds').value;
+ const jFilter=s==='Pinjaman'?$('dj').value:'';
  const angFilter=$('da').value;
  const t1=$('dt1').value;
  const t2=$('dt2').value;
  return DATA_RAW.filter(o=>{
+  if(jFilter && !cocokJenisSimpanan(o,jFilter))return false;
   if(angFilter){
    const noKey=Object.keys(o).find(k=>/^no_anggota/.test(k));
    if(noKey && String(o[noKey])!==String(angFilter))return false;
@@ -456,6 +488,7 @@ function getFilteredData(){
 }
 
 function resetFilterData(){
+ $('dj').value='';
  $('da').value='';
  $('dt1').value='';
  $('dt2').value='';
@@ -464,11 +497,13 @@ function resetFilterData(){
 
 function renderData(){
  const s=$('ds').value;
+ $('dj').classList.toggle('hide',s!=='Pinjaman');
  if(!DATA_RAW||!DATA_RAW.length){$('dt').innerHTML='<p>Belum ada data.</p>';$('data-ringkasan').innerHTML='';return;}
  const rows=getFilteredData();
  const h=Object.keys(DATA_RAW[0]),NM={},isNo=x=>s!=='Anggota'&&/^no_anggota/.test(x);
  AG.forEach(a=>NM[a.no_anggota]=a.nama);
- $('data-ringkasan').innerHTML=`Sheet: <b>${esc(s)}</b> · Menampilkan <b>${rows.length}</b> dari ${DATA_RAW.length} baris data`;
+ const jSel=(s==='Pinjaman'&&$('dj').value)?` · Jenis Simpanan: <b>${esc($('dj').value)}</b>`:'';
+ $('data-ringkasan').innerHTML=`Sheet: <b>${esc(s)}</b>${jSel} · Menampilkan <b>${rows.length}</b> dari ${DATA_RAW.length} baris data`;
  if(!rows.length){$('dt').innerHTML='<p>Tidak ada data yang sesuai filter.</p>';return;}
  const tampil=rows.slice().reverse();
  $('dt').innerHTML='<table><tr>'+h.map(x=>`<th>${isNo(x)?'nama anggota':esc(x)}</th>`).join('')+'</tr>'+
@@ -501,6 +536,7 @@ function cetakData(){
  if(!rows.length){toast('Tidak ada data untuk dicetak');return;}
  const h=Object.keys(DATA_RAW[0]),NM={},isNo=x=>s!=='Anggota'&&/^no_anggota/.test(x);
  AG.forEach(a=>NM[a.no_anggota]=a.nama);
+ const jSel=(s==='Pinjaman'&&$('dj').value)?$('dj').value:'Semua Jenis Simpanan';
  const angSel=$('da').value ? (NM[$('da').value]||$('da').value) : 'Semua Anggota';
  const t1=$('dt1').value,t2=$('dt2').value;
  const periodeTxt=(t1||t2)?`${t1?tgl(t1):'Awal'} s/d ${t2?tgl(t2):'Sekarang'}`:'Semua Tanggal';
@@ -512,7 +548,7 @@ function cetakData(){
  .tot{margin-top:12px;font-weight:bold;font-size:12.5px}@media print{button{display:none}}</style></head><body>
  <button onclick="window.print()" style="margin-bottom:12px;padding:6px 14px;cursor:pointer">Cetak Halaman</button>
  <h2>Laporan Data: ${esc(s)} — IKN Maumere</h2>
- <p>Filter Anggota: <b>${esc(angSel)}</b> | Periode Tanggal: <b>${esc(periodeTxt)}</b> | Dicetak: ${new Date().toLocaleDateString('id-ID')}</p>
+ <p>${s==='Pinjaman'?'Jenis Simpanan: <b>'+esc(jSel)+'</b> | ':''}Filter Anggota: <b>${esc(angSel)}</b> | Periode Tanggal: <b>${esc(periodeTxt)}</b> | Dicetak: ${new Date().toLocaleDateString('id-ID')}</p>
  <table><thead><tr>${h.map(x=>`<th>${isNo(x)?'Nama Anggota':esc(x)}</th>`).join('')}</tr></thead><tbody>
  ${rows.slice().reverse().map(o=>'<tr>'+h.map(x=>`<td>${isNo(x)?esc(NM[o[x]]||o[x]):/^(tanggal|waktu)$/.test(x)?tgl(o[x]):esc(o[x])}</td>`).join('')+'</tr>').join('')}
  </tbody></table>
