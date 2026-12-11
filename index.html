@@ -46,7 +46,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;text-
 </main></div><div id="toast" class="hide"></div>
 
 <script>
-const API_URL='ISI_URL_WEB_APP_APPS_SCRIPT';
+const API_URL='https://script.google.com/macros/s/AKfycbyOUMyRLnTLZ3pNcUXjnyZj5eZlKM5l4biJZqZkvgWWDpUFtLd049AGnPXtcqVk2Figkw/exec';
 const LOGO_BASE64="__LOGO_BASE64__";
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>'Rp '+Math.round(+n||0).toLocaleString('id-ID'),tgl=s=>/^\d{4}-\d\d-\d\d$/.test(s)?s.split('-').reverse().join('/'):esc(s);
