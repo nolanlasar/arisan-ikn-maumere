@@ -6,13 +6,11 @@
   <title>Simpan Pinjam & Arisan - IKN Maumere</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#1B2A5B" />
-  
-  <!-- Google Fonts: Plus Jakarta Sans -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  
-  <!-- Tailwind CSS & Chart.js & Lucide Icons -->
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -51,8 +49,8 @@
 
   <!-- ==================== KONFIGURASI API ==================== -->
   <script>
-    // Ganti URL di bawah dengan URL Web App Google Apps Script Anda setelah Deploy
-    const API_URL = "https://script.google.com/macros/s/AKfycbyH4RN6b-pOzAH2DIQz8FlcdLBIaPTBbk3tw_CnR9FrjCscMR_IKss0TYdWyUtxTP8/exec";
+    // Wajib diisi dengan URL Web App Google Apps Script yang sudah di-deploy
+    const API_URL = "PASTE_URL_WEB_APP_APPS_SCRIPT_ANDA_DI_SINI";
   </script>
 
   <!-- ==================== HALAMAN LOGIN ==================== -->
@@ -69,10 +67,10 @@
 
       <form id="loginForm" class="p-8 pt-6 space-y-4">
         <div id="loginAlert" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
-        
+
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">Username / Kode Anggota <span class="text-ikn-orange">*</span></label>
-          <input type="text" id="loginUsername" required placeholder="Contoh: admin atau IKN-001"
+          <input type="text" id="loginUsername" required placeholder="Masukkan username atau kode anggota"
             class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ikn-orange" />
         </div>
 
@@ -87,11 +85,6 @@
           <span>Masuk ke Sistem</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
-
-        <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-400 text-center">
-          <p class="font-semibold text-slate-500 mb-1">Mode Demo / Uji Coba Lokal:</p>
-          <p>Admin: <code class="text-ikn-navy font-bold">admin / admin123</code> • Pengawas: <code class="text-ikn-navy font-bold">pengawas / pengawas123</code></p>
-        </div>
       </form>
     </div>
   </div>
@@ -99,13 +92,11 @@
   <!-- ==================== SHELL UTAMA APLIKASI ==================== -->
   <div id="appShell" class="hidden min-h-screen flex">
 
-    <!-- SIDEBAR DESKTOP & DRAWER MOBILE -->
     <aside id="sidebar" class="no-print fixed inset-y-0 left-0 z-40 w-64 bg-ikn-navyDark text-slate-300 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0">
-      <!-- Brand Header -->
       <div class="p-5 flex items-center justify-between border-b border-white/10">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
-            <img src="assets/logo-ikn.png" alt="IKN" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%23E8452C%22/><text x=%2250%%22 y=%2255%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22 font-size=%2214%22>IKN</text></svg>'" class="w-full h-full object-contain" />
+            <img src="assets/logo-ikn.png" alt="IKN" onerror="this.style.display='none'" class="w-full h-full object-contain" />
           </div>
           <div>
             <div class="font-extrabold text-white text-sm tracking-tight leading-tight">IKN Maumere</div>
@@ -117,7 +108,6 @@
         </button>
       </div>
 
-      <!-- Menu Navigasi -->
       <nav class="flex-1 overflow-y-auto sidebar-scroll p-3 space-y-1 text-xs font-medium">
         <div class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Utama</div>
         <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-ikn-orange text-white font-semibold">
@@ -162,7 +152,6 @@
         </button>
       </nav>
 
-      <!-- Footer Sidebar -->
       <div class="p-4 border-t border-white/10">
         <button onclick="logout()" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-red-300 hover:bg-red-500/10 transition">
           <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -171,10 +160,8 @@
       </div>
     </aside>
 
-    <!-- KONTEN KANAN -->
     <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
-      
-      <!-- HEADER ATAS (Gaya QuantroStock) -->
+
       <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80 px-4 lg:px-8 py-3 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3 flex-1">
           <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-600">
@@ -188,23 +175,22 @@
         </div>
 
         <div class="flex items-center gap-2.5">
-          <span id="connectionBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Mode Demo Lokal
+          <span id="connectionBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Database Terhubung
           </span>
           <button onclick="refreshAllData()" title="Segarkan Data" class="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
           </button>
           <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
-            <div id="userAvatarBadge" class="w-9 h-9 rounded-full bg-ikn-orange text-white font-bold text-xs flex items-center justify-center">AD</div>
+            <div id="userAvatarBadge" class="w-9 h-9 rounded-full bg-ikn-orange text-white font-bold text-xs flex items-center justify-center">US</div>
             <div class="hidden sm:block leading-tight">
-              <div id="headerUserName" class="text-xs font-bold text-slate-800">Pengurus Utama</div>
-              <div id="headerUserRole" class="text-[10px] font-semibold text-ikn-orange uppercase">PENGURUS</div>
+              <div id="headerUserName" class="text-xs font-bold text-slate-800">-</div>
+              <div id="headerUserRole" class="text-[10px] font-semibold text-ikn-orange uppercase">-</div>
             </div>
           </div>
         </div>
       </header>
 
-      <!-- KOP CETAK RESMI (Hanya tampil saat Cetak / Simpan PDF) -->
       <div class="hidden print-only border-b-2 border-ikn-navy pb-4 mb-6 px-8 pt-6">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-4">
@@ -222,11 +208,11 @@
         </div>
       </div>
 
-      <!-- AREA KONTEN DINAMIS -->
       <main class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto">
 
-        <!-- ==================== VIEW 1: DASHBOARD ==================== -->
         <section id="view-dashboard" class="space-y-6">
+          <div id="globalErrorBanner" class="hidden p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 class="text-2xl font-extrabold text-ikn-navy tracking-tight">Dashboard Eksekutif</h1>
@@ -242,12 +228,11 @@
             </div>
           </div>
 
-          <!-- KARTU DATA SAYA (Khusus Anggota / Pengguna yang terhubung ke ID Anggota) -->
           <div id="cardDataSaya" class="hidden bg-gradient-to-r from-ikn-navy to-ikn-navyDark text-white rounded-2xl p-5 shadow-lg">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-ikn-orange text-white">Data Pribadi Saya</span>
-                <h2 id="dataSayaNama" class="text-lg font-extrabold mt-1.5">Bapak Yus Lasar (IKN-001)</h2>
+                <h2 id="dataSayaNama" class="text-lg font-extrabold mt-1.5">-</h2>
                 <p class="text-xs text-slate-300">Ringkasan hak simpanan dan kewajiban bulanan Anda.</p>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
@@ -265,15 +250,13 @@
                 </div>
                 <div class="bg-white/10 rounded-xl p-3 flex flex-col justify-between">
                   <div class="text-[10px] text-slate-300">Status Arisan</div>
-                  <div id="dsArisan" class="text-xs font-bold text-emerald-300 mt-0.5">Aktif</div>
+                  <div id="dsArisan" class="text-xs font-bold text-emerald-300 mt-0.5">-</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 4 KARTU KPI UTAMA (Kartu 1 Gelap seperti Referensi QuantroStock) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <!-- KPI 1: Dark Card -->
             <div class="bg-ikn-navyDark text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
               <div class="flex items-center justify-between">
                 <span class="w-9 h-9 rounded-xl bg-ikn-orange/20 text-ikn-orange flex items-center justify-center">
@@ -282,16 +265,11 @@
                 <span class="text-[11px] text-slate-400 font-medium">Total Simpanan</span>
               </div>
               <div class="mt-4">
-                <div class="text-xs text-slate-400">Akumulasi Pokok, Wajib, Sukarela & Solidaritas</div>
+                <div class="text-xs text-slate-400">Pokok, Wajib, Sukarela & Solidaritas</div>
                 <div id="kpiTotalSimpanan" class="text-2xl font-extrabold mt-1 tracking-tight">Rp 0</div>
-                <div class="mt-2 flex items-center gap-1.5 text-[11px] text-emerald-400 font-semibold">
-                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                  <span>Dana HUT dihilangkan</span>
-                </div>
               </div>
             </div>
 
-            <!-- KPI 2: Pinjaman Berjalan -->
             <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
               <div class="flex items-center justify-between">
                 <span class="w-9 h-9 rounded-xl bg-orange-50 text-ikn-orange flex items-center justify-center">
@@ -308,7 +286,6 @@
               </div>
             </div>
 
-            <!-- KPI 3: Arisan vs Uang Makan (Terpisah) -->
             <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
               <div class="flex items-center justify-between">
                 <span class="w-9 h-9 rounded-xl bg-blue-50 text-ikn-navy flex items-center justify-center">
@@ -323,7 +300,6 @@
               </div>
             </div>
 
-            <!-- KPI 4: Anggota & Tunggakan -->
             <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
               <div class="flex items-center justify-between">
                 <span class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
@@ -334,8 +310,8 @@
               <div class="mt-4">
                 <div class="text-xs text-slate-500">Total Anggota Terdaftar</div>
                 <div class="flex items-baseline gap-2 mt-1">
-                  <span id="kpiTotalAnggota" class="text-2xl font-extrabold text-slate-800">30</span>
-                  <span class="text-xs font-semibold text-emerald-600">(<span id="kpiAnggotaAktif">30</span> Aktif)</span>
+                  <span id="kpiTotalAnggota" class="text-2xl font-extrabold text-slate-800">0</span>
+                  <span class="text-xs font-semibold text-emerald-600">(<span id="kpiAnggotaAktif">0</span> Aktif)</span>
                 </div>
                 <div class="mt-2 text-[11px] text-slate-500">
                   Simp. Wajib: Rp 15.000 (Rp 30.000 = +tunggakan)
@@ -344,14 +320,11 @@
             </div>
           </div>
 
-          <!-- GRAFIK KOMPOSISI & TREN (Gaya QuantroStock) -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
-              <div class="flex items-center justify-between mb-4">
-                <div>
-                  <h3 class="font-bold text-slate-800 text-sm">Arus Setoran Bulanan & Pemisahan Pos</h3>
-                  <p class="text-xs text-slate-400">Perbandingan Simpanan, Angsuran Pinjaman, Arisan, dan Uang Makan</p>
-                </div>
+              <div class="mb-4">
+                <h3 class="font-bold text-slate-800 text-sm">Arus Setoran Bulanan & Pemisahan Pos</h3>
+                <p class="text-xs text-slate-400">Perbandingan Simpanan & Pinjaman terhadap Arisan & Uang Makan</p>
               </div>
               <div class="h-64">
                 <canvas id="cashflowChart"></canvas>
@@ -374,7 +347,6 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 2: MANAJEMEN ANGGOTA ==================== -->
         <section id="view-anggota" class="hidden space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -398,7 +370,6 @@
             </div>
           </div>
 
-          <!-- Filter & Pencarian -->
           <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row gap-3 no-print">
             <div class="relative flex-1">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -418,7 +389,6 @@
             </select>
           </div>
 
-          <!-- Tabel Desktop -->
           <div class="hidden md:block bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
@@ -438,11 +408,9 @@
             </div>
           </div>
 
-          <!-- Kartu Mobile -->
           <div id="anggotaMobileCards" class="md:hidden space-y-3"></div>
         </section>
 
-        <!-- ==================== VIEW 3: PLACEHOLDER MODUL TAHAP 2-4 ==================== -->
         <section id="view-coming-soon" class="hidden">
           <div class="bg-white rounded-3xl p-10 border border-slate-200 text-center max-w-xl mx-auto mt-8 shadow-sm">
             <div class="w-14 h-14 rounded-2xl bg-orange-50 text-ikn-orange flex items-center justify-center mx-auto mb-4">
@@ -450,7 +418,7 @@
             </div>
             <h2 id="comingSoonTitle" class="text-xl font-extrabold text-ikn-navy">Modul Tahap Berikutnya</h2>
             <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-              Struktur database Google Sheet dan parameter aturan terbaru (pemisahan <strong>Arisan & Uang Makan</strong>, bunga pinjaman <strong>1% per bulan</strong>, <strong>Simpanan Wajib Rp 30.000</strong> untuk pelunasan tunggakan bulan sebelumnya, dan penghapusan <strong>Dana HUT</strong>) sudah disiapkan di backend.
+              Modul ini akan diaktifkan pada tahap berikutnya sesuai spesifikasi database Google Sheets IKN Maumere.
             </p>
             <button onclick="navigate('dashboard')" class="mt-6 px-5 py-2.5 rounded-xl bg-ikn-navy text-white text-xs font-bold">
               Kembali ke Dashboard
@@ -462,7 +430,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL FORM TAMBAH / EDIT ANGGOTA (Gaya QuantroStock) ==================== -->
+  <!-- ==================== MODAL FORM TAMBAH / EDIT ANGGOTA ==================== -->
   <div id="modalAnggota" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden my-8">
       <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -568,64 +536,43 @@
 
   <!-- ==================== LOGIKA FRONTEND JAVASCRIPT ==================== -->
   <script>
-    // State Global
     let currentUser = null;
     let sessionToken = null;
     let anggotaList = [];
-    let isDemoMode = false;
     let charts = {};
 
-    // Data Seed Lokal (Fallback otomatis jika API_URL belum diisi, agar UI langsung bisa diuji)
-    const DEMO_ANGGOTA = [
-      "Bapak Yus Lasar", "Bapak Petrus Lasar", "Bapak Tonce Lengari", "Bapak Hendrikus Monteiro",
-      "Bapak Joni Lengari", "Nona Avi Monteiro", "Bapak Hendrikus Lasar", "Bapak Ben Lewuras",
-      "Bapak Sebastianus Lengari", "Bapak Lukas Lengari", "Bapak Yoseph Lasar", "Bapak Stanis Lasar",
-      "Bapak Karolus Lengari", "Mama Lusia", "Bapak Andris Lengari", "Mama Agnes",
-      "Bapak Donatus Suban", "Bpk Yance/Mama Ose", "Bapak Kanis Lasar", "Bapak Karmel Lasar",
-      "Ibu Meri K.Ona", "Bapak Matias Lewa", "Ibu Yuliana Leni Lengari", "Bapak Mikael Tukan",
-      "Bapak Polikarpus L. Tukan", "Bapak Bernardus Lasar", "Bapak Vansa Lasar", "Ibu Anye Tukan",
-      "Bapak Tonce Ruing", "Linda Lasar"
-    ].map((nama, idx) => {
-      const num = String(idx + 1).padStart(3, "0");
-      return {
-        anggota_id: "AGT-" + num,
-        kode_anggota: "IKN-" + num,
-        nama_lengkap: nama,
-        nik: "5307050101850" + num,
-        jenis_kelamin: (nama.startsWith("Mama") || nama.startsWith("Ibu") || nama.startsWith("Nona") || nama.startsWith("Linda")) ? "Perempuan" : "Laki-laki",
-        no_hp: "08123700" + num,
-        wilayah_seksi: "Maumere Kota",
-        alamat: "Maumere, Kab. Sikka",
-        status_aktif: "Aktif",
-        status_verifikasi: "Terverifikasi",
-        catatan: ""
-      };
-    });
-
-    // Helper Format Rupiah
     function formatRupiah(angka) {
       return "Rp " + Number(angka || 0).toLocaleString("id-ID");
     }
 
-    // Inisialisasi Awal
+    function isApiConfigured() {
+      return typeof API_URL === "string" && API_URL.trim() !== "" && !API_URL.includes("PASTE_URL");
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       lucide.createIcons();
       document.getElementById("printTimestamp").textContent = new Date().toLocaleString("id-ID");
 
+      if (!isApiConfigured()) {
+        const alertBox = document.getElementById("loginAlert");
+        alertBox.textContent = "URL Web App Google Apps Script (API_URL) belum dikonfigurasi pada index.html.";
+        alertBox.classList.remove("hidden");
+      }
+
       const savedSession = localStorage.getItem("ikn_session");
-      if (savedSession) {
+      if (savedSession && isApiConfigured()) {
         const parsed = JSON.parse(savedSession);
         sessionToken = parsed.token;
         currentUser = parsed.user;
-        isDemoMode = parsed.isDemo || false;
         enterApp();
+      } else if (savedSession && !isApiConfigured()) {
+        localStorage.removeItem("ikn_session");
       }
     });
 
-    // Wrapper Pemanggilan API Apps Script
     async function callApi(action, payload = {}) {
-      if (!API_URL || API_URL.includes("PASTE_URL")) {
-        throw new Error("DEMO_MODE");
+      if (!isApiConfigured()) {
+        throw new Error("URL Web App Google Apps Script belum diatur.");
       }
       const res = await fetch(API_URL, {
         method: "POST",
@@ -635,46 +582,37 @@
       const json = await res.json();
       if (!json.success) {
         if (json.code === 401) logout();
-        throw new Error(json.message || "Gagal memproses permintaan.");
+        throw new Error(json.message || "Gagal memproses permintaan ke server.");
       }
       return json;
     }
 
-    // Login Handler
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const username = document.getElementById("loginUsername").value.trim();
       const password = document.getElementById("loginPassword").value;
       const alertBox = document.getElementById("loginAlert");
+      const submitBtn = document.getElementById("btnLoginSubmit");
       alertBox.classList.add("hidden");
 
+      if (!isApiConfigured()) {
+        alertBox.textContent = "Konfigurasi API_URL belum diisi. Silakan masukkan URL Web App Google Apps Script terlebih dahulu.";
+        alertBox.classList.remove("hidden");
+        return;
+      }
+
+      submitBtn.disabled = true;
       try {
         const res = await callApi("login", { username, password });
         sessionToken = res.token;
         currentUser = res.user;
-        isDemoMode = false;
-        localStorage.setItem("ikn_session", JSON.stringify({ token: sessionToken, user: currentUser, isDemo: false }));
+        localStorage.setItem("ikn_session", JSON.stringify({ token: sessionToken, user: currentUser }));
         enterApp();
       } catch (err) {
-        if (err.message === "DEMO_MODE") {
-          // Simulasi Login Mode Demo jika URL Apps Script belum ditempel
-          let role = "Pengurus", nama = "Pengurus Utama IKN", anggotaId = "AGT-001";
-          if (username.toLowerCase() === "pengawas") { role = "Pengawas"; nama = "Tim Pengawas IKN"; }
-          else if (username.toUpperCase().startsWith("IKN-")) {
-            role = "Anggota";
-            const found = DEMO_ANGGOTA.find(a => a.kode_anggota === username.toUpperCase());
-            nama = found ? found.nama_lengkap : "Anggota IKN";
-            anggotaId = found ? found.anggota_id : "AGT-001";
-          }
-          sessionToken = "DEMO-TOKEN";
-          currentUser = { user_id: "USR-DEMO", anggota_id: anggotaId, username, nama_lengkap: nama, role };
-          isDemoMode = true;
-          localStorage.setItem("ikn_session", JSON.stringify({ token: sessionToken, user: currentUser, isDemo: true }));
-          enterApp();
-        } else {
-          alertBox.textContent = err.message;
-          alertBox.classList.remove("hidden");
-        }
+        alertBox.textContent = err.message || "Login gagal. Periksa koneksi atau kredensial Anda.";
+        alertBox.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
       }
     });
 
@@ -684,13 +622,9 @@
 
       document.getElementById("headerUserName").textContent = currentUser.nama_lengkap;
       document.getElementById("headerUserRole").textContent = currentUser.role;
-      document.getElementById("userAvatarBadge").textContent = currentUser.nama_lengkap.slice(0, 2).toUpperCase();
+      document.getElementById("userAvatarBadge").textContent = (currentUser.nama_lengkap || "US").slice(0, 2).toUpperCase();
+      document.getElementById("connectionBadge").classList.remove("hidden");
 
-      if (isDemoMode) {
-        document.getElementById("connectionBadge").classList.remove("hidden");
-      }
-
-      // Terapkan visibilitas UI berdasarkan peran (RBAC juga divalidasi di Apps Script)
       document.querySelectorAll("[data-role-only]").forEach(el => {
         const allowed = el.getAttribute("data-role-only").split(",");
         el.style.display = allowed.includes(currentUser.role) ? "" : "none";
@@ -701,14 +635,13 @@
     }
 
     function logout() {
-      if (!isDemoMode && sessionToken) {
+      if (sessionToken && isApiConfigured()) {
         callApi("logout").catch(() => {});
       }
       localStorage.removeItem("ikn_session");
       location.reload();
     }
 
-    // Navigasi Halaman
     function navigate(viewId, titleOverride = "") {
       ["dashboard", "anggota", "coming-soon"].forEach(v => {
         document.getElementById("view-" + v).classList.add("hidden");
@@ -738,29 +671,20 @@
       document.getElementById("sidebar").classList.toggle("-translate-x-full");
     }
 
-    // Muat Data Dashboard & Anggota
     async function refreshAllData() {
+      const errBanner = document.getElementById("globalErrorBanner");
+      errBanner.classList.add("hidden");
       try {
         const [dashRes, angRes] = await Promise.all([
           callApi("getDashboard"),
           callApi("getAnggotaList")
         ]);
         renderDashboard(dashRes.dashboard);
-        anggotaList = angRes.data;
+        anggotaList = angRes.data || [];
         renderAnggotaTable();
       } catch (err) {
-        // Fallback data ringkas dari rekap 2025 untuk pratinjau instan
-        anggotaList = [...DEMO_ANGGOTA];
-        renderDashboard({
-          anggota: { total: 30, aktif: 30, nonaktif: 0 },
-          simpanan: { total: 96588400, pokok: 1500000, wajib: 79438400, sukarela: 3750000, solidaritas: 11900000 },
-          arisan_terpisah: { total_arisan: 51300000, total_uang_makan: 9055000 },
-          pinjaman: { jumlah_aktif: 18, total_sisa_pokok: 121387900, bunga_standar: "1% / bulan" },
-          data_saya: currentUser.role === "Anggota" ? {
-            saldo_simpanan: 7450000, sisa_pinjaman: 10000000, tagihan_bulan_ini: 250000, status_arisan: "Aktif"
-          } : null
-        });
-        renderAnggotaTable();
+        errBanner.textContent = "Gagal memuat data dari Google Sheets: " + err.message;
+        errBanner.classList.remove("hidden");
       }
     }
 
@@ -780,6 +704,8 @@
         document.getElementById("dsPinjaman").textContent = formatRupiah(d.data_saya.sisa_pinjaman);
         document.getElementById("dsTagihan").textContent = formatRupiah(d.data_saya.tagihan_bulan_ini);
         document.getElementById("dsArisan").textContent = d.data_saya.status_arisan;
+      } else {
+        document.getElementById("cardDataSaya").classList.add("hidden");
       }
 
       renderCharts(d);
@@ -789,15 +715,19 @@
       if (charts.cashflow) charts.cashflow.destroy();
       if (charts.komposisi) charts.komposisi.destroy();
 
+      const labelsBulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const seriesSimpPinj = Array.isArray(d.tren_bulanan?.simpanan_pinjaman) ? d.tren_bulanan.simpanan_pinjaman : new Array(12).fill(0);
+      const seriesArisanMakan = Array.isArray(d.tren_bulanan?.arisan_uang_makan) ? d.tren_bulanan.arisan_uang_makan : new Array(12).fill(0);
+
       const ctx1 = document.getElementById("cashflowChart").getContext("2d");
       charts.cashflow = new Chart(ctx1, {
         type: "line",
         data: {
-          labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+          labels: labelsBulan,
           datasets: [
             {
-              label: "Setoran Simpanan & Angsuran",
-              data: [8.1, 7.6, 9.8, 7.2, 8.5, 8.9, 9.1, 8.4, 8.7, 9.2, 8.8, 9.5],
+              label: "Simpanan & Angsuran Pinjaman",
+              data: seriesSimpPinj,
               borderColor: "#E8452C",
               backgroundColor: "rgba(232, 69, 44, 0.1)",
               fill: true,
@@ -805,7 +735,7 @@
             },
             {
               label: "Arisan & Uang Makan (Terpisah)",
-              data: [4.9, 4.7, 4.9, 4.4, 4.9, 4.9, 4.7, 4.6, 5.1, 5.1, 6.1, 6.3],
+              data: seriesArisanMakan,
               borderColor: "#1B2A5B",
               backgroundColor: "rgba(27, 42, 91, 0.08)",
               fill: true,
@@ -822,7 +752,12 @@
         data: {
           labels: ["Simpanan Wajib", "Dana Solidaritas", "Simpanan Sukarela", "Simpanan Pokok"],
           datasets: [{
-            data: [d.simpanan.wajib || 79, d.simpanan.solidaritas || 12, d.simpanan.sukarela || 4, d.simpanan.pokok || 2],
+            data: [
+              Number(d.simpanan.wajib || 0),
+              Number(d.simpanan.solidaritas || 0),
+              Number(d.simpanan.sukarela || 0),
+              Number(d.simpanan.pokok || 0)
+            ],
             backgroundColor: ["#1B2A5B", "#E8452C", "#F59E0B", "#10B981"],
             borderWidth: 0
           }]
@@ -831,7 +766,6 @@
       });
     }
 
-    // Render Tabel & Kartu Mobile Anggota
     function renderAnggotaTable() {
       const q = (document.getElementById("filterAnggotaSearch").value || "").toLowerCase();
       const st = document.getElementById("filterAnggotaStatus").value;
@@ -913,7 +847,6 @@
       renderAnggotaTable();
     }
 
-    // Modal Form Anggota
     function openAnggotaModal(anggotaId = null) {
       document.getElementById("formAnggota").reset();
       document.getElementById("fAnggotaId").value = "";
@@ -966,19 +899,7 @@
         closeAnggotaModal();
         refreshAllData();
       } catch (err) {
-        if (isDemoMode) {
-          if (payload.anggota_id) {
-            const idx = anggotaList.findIndex(x => x.anggota_id === payload.anggota_id);
-            if (idx >= 0) anggotaList[idx] = { ...anggotaList[idx], ...payload };
-          } else {
-            const num = String(anggotaList.length + 1).padStart(3, "0");
-            anggotaList.push({ ...payload, anggota_id: "AGT-" + num, kode_anggota: "IKN-" + num });
-          }
-          closeAnggotaModal();
-          renderAnggotaTable();
-        } else {
-          alert(err.message);
-        }
+        alert("Gagal menyimpan data anggota: " + err.message);
       }
     }
 
@@ -988,16 +909,10 @@
         await callApi("deleteAnggota", { anggota_id: id });
         refreshAllData();
       } catch (err) {
-        if (isDemoMode) {
-          anggotaList = anggotaList.filter(x => x.anggota_id !== id);
-          renderAnggotaTable();
-        } else {
-          alert(err.message);
-        }
+        alert("Gagal menghapus data anggota: " + err.message);
       }
     }
 
-    // Ekspor & Impor CSV Anggota
     function exportAnggotaCSV() {
       const headers = ["kode_anggota", "nama_lengkap", "jenis_kelamin", "no_hp", "wilayah_seksi", "alamat", "status_aktif", "status_verifikasi"];
       const lines = [headers.join(",")];
@@ -1011,7 +926,7 @@
       link.click();
     }
 
-    function importAnggotaCSV(event) {
+    async function importAnggotaCSV(event) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1022,23 +937,23 @@
         for (let i = 1; i < rows.length; i++) {
           const cols = rows[i].split(",").map(c => c.replace(/^"|"$/g, "").trim());
           if (cols[1]) {
-            const num = String(anggotaList.length + 1).padStart(3, "0");
-            anggotaList.push({
-              anggota_id: "AGT-" + num,
-              kode_anggota: cols[0] || ("IKN-" + num),
-              nama_lengkap: cols[1],
-              jenis_kelamin: cols[2] || "Laki-laki",
-              no_hp: cols[3] || "",
-              wilayah_seksi: cols[4] || "Maumere",
-              alamat: cols[5] || "",
-              status_aktif: cols[6] || "Aktif",
-              status_verifikasi: cols[7] || "Terverifikasi"
+            await callApi("saveAnggota", {
+              data: {
+                kode_anggota: cols[0] || "",
+                nama_lengkap: cols[1],
+                jenis_kelamin: cols[2] || "Laki-laki",
+                no_hp: cols[3] || "",
+                wilayah_seksi: cols[4] || "Maumere",
+                alamat: cols[5] || "",
+                status_aktif: cols[6] || "Aktif",
+                status_verifikasi: cols[7] || "Terverifikasi"
+              }
             });
             count++;
           }
         }
-        renderAnggotaTable();
-        alert(`Berhasil mengimpor ${count} baris data anggota.`);
+        refreshAllData();
+        alert(`Berhasil mengimpor ${count} data anggota ke database.`);
       };
       reader.readAsText(file);
     }
