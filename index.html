@@ -417,15 +417,39 @@
         <section id="view-simpanan" class="hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h1 class="text-2xl font-extrabold text-ikn-navy">Simpanan Anggota & Tunggakan Simpanan Wajib</h1>
-              <p class="text-xs text-slate-500 mt-0.5">Simpanan Wajib Rp 15.000/bulan. Setoran Rp 30.000 otomatis melunasi tunggakan bulan sebelumnya.</p>
+              <h1 id="judulHalamanSimpanan" class="text-2xl font-extrabold text-ikn-navy">Simpanan Anggota & Tunggakan Simpanan Wajib</h1>
+              <p id="subjudulHalamanSimpanan" class="text-xs text-slate-500 mt-0.5">Simpanan Wajib Rp 15.000/bulan. Setoran Rp 30.000 otomatis melunasi tunggakan bulan sebelumnya.</p>
             </div>
             <button onclick="window.print()" class="no-print px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 self-start">
               <i data-lucide="printer" class="w-4 h-4"></i> Cetak / PDF
             </button>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Ringkasan Kartu Simpanan Khusus Saat Login Sebagai Anggota -->
+          <div id="ringkasanSimpananAnggota" class="hidden grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <div class="text-[11px] text-slate-500 font-semibold">Simpanan Wajib</div>
+              <div id="cardAngSw" class="text-base font-extrabold text-ikn-navy mt-1">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <div class="text-[11px] text-slate-500 font-semibold">Dana Solidaritas</div>
+              <div id="cardAngDs" class="text-base font-extrabold text-slate-800 mt-1">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <div class="text-[11px] text-slate-500 font-semibold">Sukarela & Pokok</div>
+              <div id="cardAngSpSs" class="text-base font-extrabold text-slate-800 mt-1">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <div class="text-[11px] text-slate-500 font-semibold">Tunggakan SW</div>
+              <div id="cardAngTunggakan" class="text-base font-extrabold text-red-600 mt-1">Rp 0</div>
+            </div>
+            <div class="bg-ikn-navyDark text-white rounded-2xl p-4 shadow-sm col-span-2 lg:col-span-1">
+              <div class="text-[11px] text-slate-300 font-semibold">Total Simpanan Saya</div>
+              <div id="cardAngTotal" class="text-base font-extrabold text-orange-300 mt-1">Rp 0</div>
+            </div>
+          </div>
+
+          <div id="gridSimpananUtama" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <form data-role-only="Pengurus" onsubmit="submitSimpananTrx(event)" class="no-print bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3.5 text-xs">
               <h3 class="font-bold text-sm text-ikn-navy">Catat Setoran / Penarikan Simpanan</h3>
 
@@ -482,9 +506,9 @@
               </button>
             </form>
 
-            <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div id="kolomRekapSimpanan" class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <h3 class="font-bold text-sm text-slate-800">Rekap Saldo Simpanan & Tunggakan Simpanan Wajib per Anggota</h3>
+                <h3 id="judulRekapSimpanan" class="font-bold text-sm text-slate-800">Rekap Saldo Simpanan & Tunggakan Simpanan Wajib per Anggota</h3>
                 <input type="text" id="filterRekapSimp" onkeyup="renderRekapSimpananTable()" placeholder="Cari anggota..."
                   class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs" />
               </div>
@@ -503,6 +527,41 @@
                   <tbody id="rekapSimpananBody" class="divide-y divide-slate-100"></tbody>
                 </table>
               </div>
+            </div>
+          </div>
+
+          <!-- Riwayat Penyetoran / Transaksi Simpanan -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 id="judulRiwayatSimpanan" class="font-bold text-sm text-slate-800">Riwayat Penyetoran & Transaksi Simpanan</h3>
+                <p id="subjudulRiwayatSimpanan" class="text-[11px] text-slate-500">Daftar mutasi penyetoran dan penarikan simpanan.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="filterJenisRiwayatSimp" onchange="renderRiwayatSimpananTable()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700">
+                  <option value="ALL">Semua Jenis</option>
+                  <option value="JS-002">Simpanan Wajib</option>
+                  <option value="JS-004">Dana Solidaritas</option>
+                  <option value="JS-003">Simpanan Sukarela</option>
+                  <option value="JS-001">Simpanan Pokok</option>
+                </select>
+                <span id="badgeFilterAnggotaSimp" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-ikn-navy whitespace-nowrap"></span>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b text-[11px] uppercase text-slate-500">
+                    <th class="py-2.5 px-3">Tanggal</th>
+                    <th class="py-2.5 px-3">Anggota</th>
+                    <th class="py-2.5 px-3">Jenis & Tipe</th>
+                    <th class="py-2.5 px-3">Periode</th>
+                    <th class="py-2.5 px-3">Keterangan</th>
+                    <th class="py-2.5 px-3 text-right">Nominal</th>
+                  </tr>
+                </thead>
+                <tbody id="riwayatSimpananBody" class="divide-y divide-slate-100"></tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -873,8 +932,10 @@
   <script>
     let currentUser = null;
     let sessionToken = null;
+    let activeAnggotaId = null;
     let anggotaList = [];
     let rekapSimpananList = [];
+    let riwayatSimpananList = [];
     let pinjamanAktifList = [];
     let riwayatIuranList = [];
     let charts = {};
@@ -1045,11 +1106,15 @@
         renderAnggotaTable();
         populateAnggotaSelects();
 
+        activeAnggotaId = t2Res.anggota_id_aktif || currentUser?.anggota_id || currentUser?.user_id || null;
         rekapSimpananList = t2Res.rekap || [];
+        riwayatSimpananList = t2Res.riwayat_simpanan || [];
         pinjamanAktifList = t2Res.pinjaman_aktif || [];
         riwayatIuranList = t2Res.riwayat_iuran || [];
 
+        applySimpananRoleLayout();
         renderRekapSimpananTable();
+        renderRiwayatSimpananTable();
         renderPinjamanTable();
         populatePinjamanSelect();
         renderArisanSection(t2Res.ringkasan_terpisah || { total_arisan: 0, total_uang_makan: 0 });
@@ -1360,6 +1425,47 @@
       }
     }
 
+    function applySimpananRoleLayout() {
+      const isAnggota = currentUser && currentUser.role === "Anggota";
+      const ringkasanCards = document.getElementById("ringkasanSimpananAnggota");
+      const gridUtama = document.getElementById("gridSimpananUtama");
+      const kolomRekap = document.getElementById("kolomRekapSimpanan");
+      const judulHal = document.getElementById("judulHalamanSimpanan");
+      const subjudulHal = document.getElementById("subjudulHalamanSimpanan");
+      const judulRekap = document.getElementById("judulRekapSimpanan");
+
+      if (isAnggota) {
+        if (judulHal) judulHal.textContent = "Simpanan & Tunggakan Saya";
+        if (subjudulHal) subjudulHal.textContent = `Rincian saldo simpanan, tunggakan Simpanan Wajib, dan riwayat penyetoran milik ${currentUser.nama_lengkap}.`;
+        if (judulRekap) judulRekap.textContent = "Rincian Saldo Simpanan & Tunggakan Saya";
+
+        if (ringkasanCards) {
+          ringkasanCards.classList.remove("hidden");
+          ringkasanCards.classList.add("grid");
+          const mine = rekapSimpananList.find(r => r.anggota_id === activeAnggotaId) || rekapSimpananList[0] || {};
+          document.getElementById("cardAngSw").textContent = formatRupiah(mine.wajib);
+          document.getElementById("cardAngDs").textContent = formatRupiah(mine.solidaritas);
+          document.getElementById("cardAngSpSs").textContent = formatRupiah(Number(mine.sukarela || 0) + Number(mine.pokok || 0));
+          document.getElementById("cardAngTunggakan").textContent = `${formatRupiah(mine.tunggakan_sw_nominal)} (${mine.tunggakan_sw_bulan || 0} bln)`;
+          document.getElementById("cardAngTotal").textContent = formatRupiah(mine.total_simpanan);
+        }
+
+        if (gridUtama) gridUtama.className = "grid grid-cols-1 gap-5";
+        if (kolomRekap) kolomRekap.className = "bg-white rounded-2xl p-5 border border-slate-200 shadow-sm";
+      } else {
+        if (judulHal) judulHal.textContent = "Simpanan Anggota & Tunggakan Simpanan Wajib";
+        if (subjudulHal) subjudulHal.textContent = "Simpanan Wajib Rp 15.000/bulan. Setoran Rp 30.000 otomatis melunasi tunggakan bulan sebelumnya.";
+        if (judulRekap) judulRekap.textContent = "Rekap Saldo Simpanan & Tunggakan Simpanan Wajib per Anggota";
+
+        if (ringkasanCards) {
+          ringkasanCards.classList.add("hidden");
+          ringkasanCards.classList.remove("grid");
+        }
+        if (gridUtama) gridUtama.className = "grid grid-cols-1 lg:grid-cols-3 gap-5";
+        if (kolomRekap) kolomRekap.className = "lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm";
+      }
+    }
+
     function renderRekapSimpananTable() {
       const q = (document.getElementById("filterRekapSimp")?.value || "").toLowerCase();
       const tbody = document.getElementById("rekapSimpananBody");
@@ -1368,6 +1474,11 @@
       const filtered = rekapSimpananList.filter(r =>
         !q || (r.nama_lengkap || "").toLowerCase().includes(q) || (r.kode_anggota || "").toLowerCase().includes(q)
       );
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-5 px-3 text-center text-slate-400">Tidak ada data saldo simpanan.</td></tr>`;
+        return;
+      }
 
       tbody.innerHTML = filtered.map(r => `
         <tr class="hover:bg-slate-50">
@@ -1381,6 +1492,81 @@
           <td class="py-2.5 px-3 text-right font-extrabold text-ikn-navy">${formatRupiah(r.total_simpanan)}</td>
         </tr>
       `).join("");
+    }
+
+    function getNamaJenisSimpanan(jenisId) {
+      const map = {
+        "JS-001": "Simpanan Pokok",
+        "JS-002": "Simpanan Wajib",
+        "JS-003": "Simpanan Sukarela",
+        "JS-004": "Dana Solidaritas"
+      };
+      return map[jenisId] || jenisId || "-";
+    }
+
+    function renderRiwayatSimpananTable() {
+      const tbody = document.getElementById("riwayatSimpananBody");
+      const judulEl = document.getElementById("judulRiwayatSimpanan");
+      const badgeEl = document.getElementById("badgeFilterAnggotaSimp");
+      const jenisFilter = document.getElementById("filterJenisRiwayatSimp")?.value || "ALL";
+      if (!tbody) return;
+
+      const isAnggota = currentUser && currentUser.role === "Anggota";
+      const targetId = activeAnggotaId || currentUser?.anggota_id || currentUser?.user_id;
+
+      if (judulEl) {
+        judulEl.textContent = isAnggota
+          ? "Riwayat Penyetoran Simpanan Saya"
+          : "Riwayat Penyetoran & Transaksi Simpanan";
+      }
+      if (badgeEl) {
+        badgeEl.textContent = isAnggota
+          ? `Anggota: ${currentUser.nama_lengkap}`
+          : "Semua Anggota";
+      }
+
+      const list = riwayatSimpananList.filter(s => {
+        const matchAnggota = !isAnggota || s.anggota_id === targetId;
+        const matchJenis = jenisFilter === "ALL" || s.jenis_simpanan_id === jenisFilter;
+        return matchAnggota && matchJenis;
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-6 px-3 text-center text-slate-400">
+              ${isAnggota ? "Belum ada riwayat penyetoran simpanan untuk akun anggota Anda." : "Belum ada riwayat penyetoran simpanan."}
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list.map(s => {
+        const ang = anggotaList.find(a => a.anggota_id === s.anggota_id);
+        const namaAnggota = ang ? `${ang.kode_anggota} - ${ang.nama_lengkap}` : (s.anggota_id || "-");
+        const isPenarikan = s.tipe_transaksi === "Penarikan";
+        const nominalClass = isPenarikan ? "text-red-600" : "text-emerald-700";
+        const prefix = isPenarikan ? "- " : "+ ";
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 whitespace-nowrap">${s.tanggal || "-"}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${namaAnggota}</td>
+            <td class="py-2.5 px-3">
+              <span class="font-bold text-ikn-navy">${getNamaJenisSimpanan(s.jenis_simpanan_id)}</span>
+              <span class="ml-1 text-[10px] px-2 py-0.5 rounded-full ${isPenarikan ? "bg-red-50 text-red-600" : "bg-emerald-50 text-emerald-700"} font-bold">
+                ${s.tipe_transaksi || "Setoran"}
+              </span>
+            </td>
+            <td class="py-2.5 px-3 text-slate-600">${s.periode_bulan || "-"}</td>
+            <td class="py-2.5 px-3 text-slate-600">${s.keterangan || "-"}</td>
+            <td class="py-2.5 px-3 text-right font-extrabold whitespace-nowrap ${nominalClass}">
+              ${prefix}${formatRupiah(s.jumlah)}
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     async function submitSimpananTrx(e) {
@@ -1430,6 +1616,10 @@
     function renderPinjamanTable() {
       const tbody = document.getElementById("daftarPinjamanBody");
       if (!tbody) return;
+      if (!pinjamanAktifList.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-5 px-3 text-center text-slate-400">Belum ada data pinjaman.</td></tr>`;
+        return;
+      }
       tbody.innerHTML = pinjamanAktifList.map(p => {
         const ang = anggotaList.find(a => a.anggota_id === p.anggota_id);
         const nama = ang ? `${ang.kode_anggota} - ${ang.nama_lengkap}` : p.anggota_id;
@@ -1534,6 +1724,10 @@
 
       const tbody = document.getElementById("riwayatArisanBody");
       if (!tbody) return;
+      if (!riwayatIuranList.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-5 px-3 text-center text-slate-400">Belum ada riwayat setoran Arisan & Uang Makan.</td></tr>`;
+        return;
+      }
       tbody.innerHTML = riwayatIuranList.map(r => {
         const ang = anggotaList.find(a => a.anggota_id === r.anggota_id);
         const nama = ang ? `${ang.kode_anggota} - ${ang.nama_lengkap}` : r.anggota_id;
