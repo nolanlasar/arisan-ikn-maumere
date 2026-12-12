@@ -120,21 +120,21 @@
         </button>
 
         <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Operasional (Tahap 2)</div>
-        <button onclick="navigate('coming-soon', 'Simpanan Anggota')" data-nav="simpanan" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-400">
-          <span class="flex items-center gap-3"><i data-lucide="wallet" class="w-4 h-4"></i> Simpanan</span>
-          <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10">T2</span>
+        <button onclick="navigate('simpanan')" data-nav="simpanan" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-300">
+          <span class="flex items-center gap-3"><i data-lucide="wallet" class="w-4 h-4"></i> Simpanan & Tunggakan</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Aktif</span>
         </button>
-        <button onclick="navigate('coming-soon', 'Pinjaman (Bunga 1%/Bln)')" data-nav="pinjaman" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-400">
-          <span class="flex items-center gap-3"><i data-lucide="hand-coins" class="w-4 h-4"></i> Pinjaman</span>
-          <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10">T2</span>
+        <button onclick="navigate('pinjaman')" data-nav="pinjaman" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-300">
+          <span class="flex items-center gap-3"><i data-lucide="hand-coins" class="w-4 h-4"></i> Pinjaman (1%/Bln)</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Aktif</span>
         </button>
-        <button onclick="navigate('coming-soon', 'Simulasi Pinjaman (1%/Bln)')" data-nav="simulasi" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-400">
+        <button onclick="navigate('simulasi')" data-nav="simulasi" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-300">
           <span class="flex items-center gap-3"><i data-lucide="calculator" class="w-4 h-4 text-orange-400"></i> Simulasi Pinjaman</span>
-          <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10">T2</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Aktif</span>
         </button>
-        <button onclick="navigate('coming-soon', 'Arisan & Uang Makan (Terpisah)')" data-nav="arisan" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-400">
+        <button onclick="navigate('arisan')" data-nav="arisan" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-300">
           <span class="flex items-center gap-3"><i data-lucide="repeat" class="w-4 h-4"></i> Arisan & Uang Makan</span>
-          <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10">T2</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Terpisah</span>
         </button>
 
         <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Akuntansi & Tata Kelola</div>
@@ -210,9 +210,10 @@
 
       <main class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto">
 
-        <section id="view-dashboard" class="space-y-6">
-          <div id="globalErrorBanner" class="hidden p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+        <div id="globalErrorBanner" class="hidden mb-4 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
 
+        <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+        <section id="view-dashboard" class="space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 class="text-2xl font-extrabold text-ikn-navy tracking-tight">Dashboard Eksekutif</h1>
@@ -347,6 +348,7 @@
           </div>
         </section>
 
+        <!-- ==================== VIEW 2: MANAJEMEN ANGGOTA ==================== -->
         <section id="view-anggota" class="hidden space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -411,6 +413,339 @@
           <div id="anggotaMobileCards" class="md:hidden space-y-3"></div>
         </section>
 
+        <!-- ==================== VIEW 3 (TAHAP 2): SIMPANAN & TUNGGAKAN SW ==================== -->
+        <section id="view-simpanan" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold text-ikn-navy">Simpanan Anggota & Tunggakan Simpanan Wajib</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Simpanan Wajib Rp 15.000/bulan. Setoran Rp 30.000 otomatis melunasi tunggakan bulan sebelumnya.</p>
+            </div>
+            <button onclick="window.print()" class="no-print px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 self-start">
+              <i data-lucide="printer" class="w-4 h-4"></i> Cetak / PDF
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <form data-role-only="Pengurus" onsubmit="submitSimpananTrx(event)" class="no-print bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3.5 text-xs">
+              <h3 class="font-bold text-sm text-ikn-navy">Catat Setoran / Penarikan Simpanan</h3>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Anggota <span class="text-ikn-orange">*</span></label>
+                <select id="smpAnggota" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200"></select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Jenis Simpanan</label>
+                  <select id="smpJenis" onchange="applySimpananRule()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200">
+                    <option value="JS-002">Simpanan Wajib (Rp 15rb/bln)</option>
+                    <option value="JS-004">Dana Solidaritas (Rp 10rb/bln)</option>
+                    <option value="JS-003">Simpanan Sukarela</option>
+                    <option value="JS-001">Simpanan Pokok</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Tipe Transaksi</label>
+                  <select id="smpTipe" class="w-full px-3 py-2.5 rounded-xl border border-slate-200">
+                    <option value="Setoran">Setoran</option>
+                    <option value="Penarikan">Penarikan</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Tanggal</label>
+                  <input type="date" id="smpTanggal" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Periode Bulan</label>
+                  <input type="month" id="smpPeriode" class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Nominal (Rp) <span class="text-ikn-orange">*</span></label>
+                <input type="number" id="smpNominal" required min="1000" step="500" onkeyup="applySimpananRule()"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-200 font-bold" />
+                <p id="smpRuleHint" class="text-[11px] text-emerald-700 font-semibold mt-1"></p>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Keterangan</label>
+                <input type="text" id="smpKet" placeholder="Contoh: SW bulan berjalan + tunggakan"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-ikn-orange hover:bg-ikn-orangeHover text-white font-bold">
+                Simpan Transaksi Simpanan
+              </button>
+            </form>
+
+            <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <h3 class="font-bold text-sm text-slate-800">Rekap Saldo Simpanan & Tunggakan Simpanan Wajib per Anggota</h3>
+                <input type="text" id="filterRekapSimp" onkeyup="renderRekapSimpananTable()" placeholder="Cari anggota..."
+                  class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-50 border-b text-[11px] uppercase text-slate-500">
+                      <th class="py-2.5 px-3">Anggota</th>
+                      <th class="py-2.5 px-3 text-right">Simp. Wajib</th>
+                      <th class="py-2.5 px-3 text-right">Solidaritas</th>
+                      <th class="py-2.5 px-3 text-right">Sukarela & Pokok</th>
+                      <th class="py-2.5 px-3 text-right">Tunggakan SW</th>
+                      <th class="py-2.5 px-3 text-right">Total Simpanan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rekapSimpananBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4 (TAHAP 2): PINJAMAN & ANGSURAN (1%/BLN) ==================== -->
+        <section id="view-pinjaman" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold text-ikn-navy">Pinjaman Anggota & Pembayaran Angsuran</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Suku bunga standar pinjaman IKN Maumere adalah <strong>1% per bulan</strong>.</p>
+            </div>
+            <button onclick="window.print()" class="no-print px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 self-start">
+              <i data-lucide="printer" class="w-4 h-4"></i> Cetak / PDF
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <form data-role-only="Pengurus" onsubmit="submitPinjamanBaru(event)" class="no-print bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 text-xs">
+              <h3 class="font-bold text-sm text-ikn-navy">Pencairan Pinjaman Baru (Bunga 1% / Bulan)</h3>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Anggota Peminjam <span class="text-ikn-orange">*</span></label>
+                <select id="pnjAnggota" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Tanggal Cair</label>
+                  <input type="date" id="pnjTanggal" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Tenor (Bulan)</label>
+                  <input type="number" id="pnjTenor" value="12" min="1" max="36" class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Pokok Pinjaman (Rp) <span class="text-ikn-orange">*</span></label>
+                  <input type="number" id="pnjPokok" required min="100000" step="10000" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 font-bold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Metode Bunga (1%/Bln)</label>
+                  <select id="pnjMetode" class="w-full px-3 py-2.5 rounded-xl border border-slate-200">
+                    <option value="Menurun">Bunga Menurun (1%/bln dari sisa pokok)</option>
+                    <option value="Flat">Bunga Flat (1%/bln dari pokok awal)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-ikn-navyDark hover:bg-ikn-navy text-white font-bold">
+                Catat Pinjaman Baru
+              </button>
+            </form>
+
+            <form data-role-only="Pengurus" onsubmit="submitBayarAngsuran(event)" class="no-print bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 text-xs">
+              <h3 class="font-bold text-sm text-ikn-navy">Pembayaran Angsuran Pokok & Bunga (1%/Bln)</h3>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Pilih Pinjaman Aktif <span class="text-ikn-orange">*</span></label>
+                <select id="angsPinjamanId" onchange="autoFillBunga1Persen()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Tanggal Bayar</label>
+                  <input type="date" id="angsTanggal" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Bayar Pokok (Rp)</label>
+                  <input type="number" id="angsPokok" value="0" min="0" step="1000" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 font-bold" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Bayar Bunga / Jasa 1% (Rp)</label>
+                <input type="number" id="angsBunga" value="0" min="0" step="100" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 font-bold text-ikn-orange" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-ikn-orange hover:bg-ikn-orangeHover text-white font-bold">
+                Proses Pembayaran Angsuran
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-sm text-slate-800 mb-3">Daftar Pinjaman Anggota (Bunga 1% / Bulan)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b text-[11px] uppercase text-slate-500">
+                    <th class="py-2.5 px-3">No. Pinjaman</th>
+                    <th class="py-2.5 px-3">Anggota</th>
+                    <th class="py-2.5 px-3 text-right">Pokok Awal</th>
+                    <th class="py-2.5 px-3 text-right">Sisa Pokok</th>
+                    <th class="py-2.5 px-3 text-right">Bunga/Bln (1%)</th>
+                    <th class="py-2.5 px-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="daftarPinjamanBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5 (TAHAP 2): SIMULASI PINJAMAN (1%/BLN) ==================== -->
+        <section id="view-simulasi" class="hidden space-y-6">
+          <div>
+            <h1 class="text-2xl font-extrabold text-ikn-navy">Simulasi Pinjaman IKN Maumere</h1>
+            <p class="text-xs text-slate-500 mt-0.5">Kalkulator simulasi angsuran bulanan dengan suku bunga standar <strong>1% per bulan</strong>.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="no-print bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Jumlah Pinjaman (Rp)</label>
+                <input type="number" id="simJumlah" value="5000000" min="100000" step="100000" oninput="hitungSimulasi()"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-bold text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Jangka Waktu / Tenor (Bulan)</label>
+                <input type="number" id="simTenor" value="12" min="1" max="36" oninput="hitungSimulasi()"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-bold text-sm" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Suku Bunga per Bulan (%)</label>
+                <input type="number" id="simBunga" value="1" step="0.1" oninput="hitungSimulasi()"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-bold text-sm text-ikn-orange" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Metode Perhitungan</label>
+                <select id="simMetode" onchange="hitungSimulasi()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-semibold">
+                  <option value="Menurun">Bunga Menurun (Efektif)</option>
+                  <option value="Flat">Bunga Flat (Tetap)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-[11px] text-slate-500">Angsuran Bulan ke-1</div>
+                  <div id="simAngsPertama" class="text-base font-extrabold text-ikn-navy mt-0.5">Rp 0</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-orange-50 border border-orange-200">
+                  <div class="text-[11px] text-orange-700">Total Bunga Estimasi</div>
+                  <div id="simTotalBunga" class="text-base font-extrabold text-ikn-orange mt-0.5">Rp 0</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                  <div class="text-[11px] text-emerald-700">Total Bayar (Pokok + Bunga)</div>
+                  <div id="simTotalBayar" class="text-base font-extrabold text-emerald-800 mt-0.5">Rp 0</div>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto max-h-80">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="sticky top-0 bg-slate-100">
+                    <tr class="text-[11px] uppercase text-slate-600">
+                      <th class="py-2 px-3">Bulan</th>
+                      <th class="py-2 px-3 text-right">Pokok</th>
+                      <th class="py-2 px-3 text-right">Bunga (1%)</th>
+                      <th class="py-2 px-3 text-right">Total Angsuran</th>
+                      <th class="py-2 px-3 text-right">Sisa Pokok</th>
+                    </tr>
+                  </thead>
+                  <tbody id="simTabelBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 6 (TAHAP 2): ARISAN & UANG MAKAN TERPISAH ==================== -->
+        <section id="view-arisan" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold text-ikn-navy">Arisan & Uang Makan (Pos Terpisah)</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Dana Arisan dan Dana Uang Makan dicatat dan dipantau secara terpisah.</p>
+            </div>
+            <button onclick="window.print()" class="no-print px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 self-start">
+              <i data-lucide="printer" class="w-4 h-4"></i> Cetak / PDF
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-ikn-navyDark text-white rounded-2xl p-5 shadow">
+              <div class="text-xs text-slate-300">Total Kas Dana Arisan (Terpisah)</div>
+              <div id="arsTotalKas" class="text-2xl font-extrabold mt-1">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500">Total Kas Dana Uang Makan (Terpisah)</div>
+              <div id="umTotalKas" class="text-2xl font-extrabold text-ikn-orange mt-1">Rp 0</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <form data-role-only="Pengurus" onsubmit="submitArisanUangMakan(event)" class="no-print bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 text-xs">
+              <h3 class="font-bold text-sm text-ikn-navy">Catat Setoran Arisan & Uang Makan</h3>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Anggota <span class="text-ikn-orange">*</span></label>
+                <select id="arsAnggota" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Tanggal</label>
+                  <input type="date" id="arsTanggal" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Putaran Ke-</label>
+                  <input type="number" id="arsPutaran" value="1" min="1" class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Nominal Arisan (Rp)</label>
+                  <input type="number" id="arsNominal" value="150000" min="0" step="5000" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 font-bold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Nominal Uang Makan (Rp)</label>
+                  <input type="number" id="umNominal" value="25000" min="0" step="5000" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 font-bold text-ikn-orange" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Keterangan</label>
+                <input type="text" id="arsKet" placeholder="Contoh: Rapat bulanan IKN Maumere" class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-ikn-orange hover:bg-ikn-orangeHover text-white font-bold">
+                Simpan Arisan & Uang Makan
+              </button>
+            </form>
+
+            <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <h3 class="font-bold text-sm text-slate-800 mb-3">Riwayat Setoran Terpisah (Arisan vs Uang Makan)</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-50 border-b text-[11px] uppercase text-slate-500">
+                      <th class="py-2.5 px-3">Tanggal</th>
+                      <th class="py-2.5 px-3">Anggota</th>
+                      <th class="py-2.5 px-3 text-right">Arisan</th>
+                      <th class="py-2.5 px-3 text-right">Uang Makan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="riwayatArisanBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 7: COMING SOON (TAHAP 3 & 4) ==================== -->
         <section id="view-coming-soon" class="hidden">
           <div class="bg-white rounded-3xl p-10 border border-slate-200 text-center max-w-xl mx-auto mt-8 shadow-sm">
             <div class="w-14 h-14 rounded-2xl bg-orange-50 text-ikn-orange flex items-center justify-center mx-auto mb-4">
@@ -534,12 +869,17 @@
     </div>
   </div>
 
-  <!-- ==================== LOGIKA FRONTEND JAVASCRIPT ==================== -->
+  <!-- ==================== LOGIKA FRONTEND JAVASCRIPT (TAHAP 1 + TAHAP 2) ==================== -->
   <script>
     let currentUser = null;
     let sessionToken = null;
     let anggotaList = [];
+    let rekapSimpananList = [];
+    let pinjamanAktifList = [];
+    let riwayatIuranList = [];
     let charts = {};
+
+    const ALL_VIEWS = ["dashboard", "anggota", "simpanan", "pinjaman", "simulasi", "arisan", "coming-soon"];
 
     function formatRupiah(angka) {
       return "Rp " + Number(angka || 0).toLocaleString("id-ID");
@@ -549,9 +889,23 @@
       return typeof API_URL === "string" && API_URL.trim() !== "" && !API_URL.includes("PASTE_URL");
     }
 
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function currentMonthISO() {
+      return new Date().toISOString().slice(0, 7);
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       lucide.createIcons();
       document.getElementById("printTimestamp").textContent = new Date().toLocaleString("id-ID");
+
+      if (document.getElementById("smpTanggal")) document.getElementById("smpTanggal").value = todayISO();
+      if (document.getElementById("smpPeriode")) document.getElementById("smpPeriode").value = currentMonthISO();
+      if (document.getElementById("pnjTanggal")) document.getElementById("pnjTanggal").value = todayISO();
+      if (document.getElementById("angsTanggal")) document.getElementById("angsTanggal").value = todayISO();
+      if (document.getElementById("arsTanggal")) document.getElementById("arsTanggal").value = todayISO();
 
       if (!isApiConfigured()) {
         const alertBox = document.getElementById("loginAlert");
@@ -643,13 +997,18 @@
     }
 
     function navigate(viewId, titleOverride = "") {
-      ["dashboard", "anggota", "coming-soon"].forEach(v => {
-        document.getElementById("view-" + v).classList.add("hidden");
+      ALL_VIEWS.forEach(v => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.classList.add("hidden");
       });
-      document.getElementById("view-" + viewId).classList.remove("hidden");
+      const target = document.getElementById("view-" + viewId);
+      if (target) target.classList.remove("hidden");
 
       if (viewId === "coming-soon" && titleOverride) {
         document.getElementById("comingSoonTitle").textContent = "Modul " + titleOverride;
+      }
+      if (viewId === "simulasi") {
+        hitungSimulasi();
       }
 
       document.querySelectorAll(".nav-item").forEach(btn => {
@@ -665,6 +1024,7 @@
       if (window.innerWidth < 1024) {
         document.getElementById("sidebar").classList.add("-translate-x-full");
       }
+      lucide.createIcons();
     }
 
     function toggleSidebar() {
@@ -675,13 +1035,24 @@
       const errBanner = document.getElementById("globalErrorBanner");
       errBanner.classList.add("hidden");
       try {
-        const [dashRes, angRes] = await Promise.all([
+        const [dashRes, angRes, t2Res] = await Promise.all([
           callApi("getDashboard"),
-          callApi("getAnggotaList")
+          callApi("getAnggotaList"),
+          callApi("getTahap2Data")
         ]);
         renderDashboard(dashRes.dashboard);
         anggotaList = angRes.data || [];
         renderAnggotaTable();
+        populateAnggotaSelects();
+
+        rekapSimpananList = t2Res.rekap || [];
+        pinjamanAktifList = t2Res.pinjaman_aktif || [];
+        riwayatIuranList = t2Res.riwayat_iuran || [];
+
+        renderRekapSimpananTable();
+        renderPinjamanTable();
+        populatePinjamanSelect();
+        renderArisanSection(t2Res.ringkasan_terpisah || { total_arisan: 0, total_uang_makan: 0 });
       } catch (err) {
         errBanner.textContent = "Gagal memuat data dari Google Sheets: " + err.message;
         errBanner.classList.remove("hidden");
@@ -766,6 +1137,16 @@
       });
     }
 
+    function populateAnggotaSelects() {
+      const optionsHtml = anggotaList.map(a => `<option value="${a.anggota_id}">${a.kode_anggota} - ${a.nama_lengkap}</option>`).join("");
+      ["smpAnggota", "pnjAnggota", "arsAnggota"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = optionsHtml;
+      });
+      applySimpananRule();
+    }
+
+    /* ---------------- MODUL ANGGOTA ---------------- */
     function renderAnggotaTable() {
       const q = (document.getElementById("filterAnggotaSearch").value || "").toLowerCase();
       const st = document.getElementById("filterAnggotaStatus").value;
@@ -956,6 +1337,236 @@
         alert(`Berhasil mengimpor ${count} data anggota ke database.`);
       };
       reader.readAsText(file);
+    }
+
+    /* ---------------- MODUL TAHAP 2: SIMPANAN & TUNGGAKAN SW ---------------- */
+    function applySimpananRule() {
+      const jenis = document.getElementById("smpJenis")?.value;
+      const nomEl = document.getElementById("smpNominal");
+      const hintEl = document.getElementById("smpRuleHint");
+      if (!nomEl || !hintEl) return;
+
+      const nom = Number(nomEl.value || 0);
+      if (jenis === "JS-002") {
+        if (nom >= 30000) {
+          hintEl.textContent = "Setoran Rp 30.000+: Rp 15.000 bulan berjalan + pelunasan tunggakan bulan sebelumnya.";
+        } else {
+          hintEl.textContent = "Tarif normal Simpanan Wajib: Rp 15.000/bulan (ketik 30000 jika sekaligus bayar tunggakan).";
+        }
+      } else if (jenis === "JS-004") {
+        hintEl.textContent = "Tarif rutin Dana Solidaritas: Rp 10.000/bulan.";
+      } else {
+        hintEl.textContent = "";
+      }
+    }
+
+    function renderRekapSimpananTable() {
+      const q = (document.getElementById("filterRekapSimp")?.value || "").toLowerCase();
+      const tbody = document.getElementById("rekapSimpananBody");
+      if (!tbody) return;
+
+      const filtered = rekapSimpananList.filter(r =>
+        !q || (r.nama_lengkap || "").toLowerCase().includes(q) || (r.kode_anggota || "").toLowerCase().includes(q)
+      );
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-semibold text-slate-800">${r.kode_anggota} - ${r.nama_lengkap}</td>
+          <td class="py-2.5 px-3 text-right">${formatRupiah(r.wajib)}</td>
+          <td class="py-2.5 px-3 text-right">${formatRupiah(r.solidaritas)}</td>
+          <td class="py-2.5 px-3 text-right">${formatRupiah(Number(r.sukarela || 0) + Number(r.pokok || 0))}</td>
+          <td class="py-2.5 px-3 text-right font-bold ${Number(r.tunggakan_sw_nominal || 0) > 0 ? "text-red-600" : "text-emerald-600"}">
+            ${formatRupiah(r.tunggakan_sw_nominal)} (${r.tunggakan_sw_bulan || 0} bln)
+          </td>
+          <td class="py-2.5 px-3 text-right font-extrabold text-ikn-navy">${formatRupiah(r.total_simpanan)}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function submitSimpananTrx(e) {
+      e.preventDefault();
+      try {
+        await callApi("saveSimpananTrx", {
+          data: {
+            anggota_id: document.getElementById("smpAnggota").value,
+            jenis_simpanan_id: document.getElementById("smpJenis").value,
+            tipe_transaksi: document.getElementById("smpTipe").value,
+            tanggal: document.getElementById("smpTanggal").value,
+            periode_bulan: document.getElementById("smpPeriode").value,
+            nominal: Number(document.getElementById("smpNominal").value),
+            keterangan: document.getElementById("smpKet").value.trim()
+          }
+        });
+        document.getElementById("smpNominal").value = "";
+        document.getElementById("smpKet").value = "";
+        await refreshAllData();
+        alert("Transaksi simpanan berhasil disimpan.");
+      } catch (err) {
+        alert("Gagal menyimpan transaksi simpanan: " + err.message);
+      }
+    }
+
+    /* ---------------- MODUL TAHAP 2: PINJAMAN & ANGSURAN (1%/BLN) ---------------- */
+    function populatePinjamanSelect() {
+      const sel = document.getElementById("angsPinjamanId");
+      if (!sel) return;
+      const aktif = pinjamanAktifList.filter(p => p.status === "Berjalan" && Number(p.sisa_pokok || 0) > 0);
+      sel.innerHTML = aktif.map(p => {
+        const ang = anggotaList.find(a => a.anggota_id === p.anggota_id);
+        const nama = ang ? `${ang.kode_anggota} - ${ang.nama_lengkap}` : p.anggota_id;
+        return `<option value="${p.pinjaman_id}" data-sisa="${p.sisa_pokok}">${p.nomor_pinjaman} | ${nama} (Sisa: ${formatRupiah(p.sisa_pokok)})</option>`;
+      }).join("");
+      autoFillBunga1Persen();
+    }
+
+    function autoFillBunga1Persen() {
+      const sel = document.getElementById("angsPinjamanId");
+      const bungaEl = document.getElementById("angsBunga");
+      if (!sel || !bungaEl || sel.selectedIndex < 0) return;
+      const sisa = Number(sel.options[sel.selectedIndex].getAttribute("data-sisa") || 0);
+      bungaEl.value = Math.round(sisa * 0.01);
+    }
+
+    function renderPinjamanTable() {
+      const tbody = document.getElementById("daftarPinjamanBody");
+      if (!tbody) return;
+      tbody.innerHTML = pinjamanAktifList.map(p => {
+        const ang = anggotaList.find(a => a.anggota_id === p.anggota_id);
+        const nama = ang ? `${ang.kode_anggota} - ${ang.nama_lengkap}` : p.anggota_id;
+        const bungaBulanan = Math.round(Number(p.sisa_pokok || 0) * 0.01);
+        const badge = p.status === "Lunas"
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">Lunas</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700">${p.status}</span>`;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-bold text-ikn-navy">${p.nomor_pinjaman}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${nama}</td>
+            <td class="py-2.5 px-3 text-right">${formatRupiah(p.pokok_pinjaman)}</td>
+            <td class="py-2.5 px-3 text-right font-bold">${formatRupiah(p.sisa_pokok)}</td>
+            <td class="py-2.5 px-3 text-right text-ikn-orange font-semibold">${formatRupiah(bungaBulanan)}</td>
+            <td class="py-2.5 px-3">${badge}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function submitPinjamanBaru(e) {
+      e.preventDefault();
+      try {
+        await callApi("savePinjamanTrx", {
+          data: {
+            anggota_id: document.getElementById("pnjAnggota").value,
+            tanggal: document.getElementById("pnjTanggal").value,
+            tenor_bulan: Number(document.getElementById("pnjTenor").value),
+            pokok_pinjaman: Number(document.getElementById("pnjPokok").value),
+            jenis_bunga: document.getElementById("pnjMetode").value
+          }
+        });
+        document.getElementById("pnjPokok").value = "";
+        await refreshAllData();
+        alert("Pinjaman baru dengan bunga 1%/bulan berhasil dicatat.");
+      } catch (err) {
+        alert("Gagal mencatat pinjaman: " + err.message);
+      }
+    }
+
+    async function submitBayarAngsuran(e) {
+      e.preventDefault();
+      try {
+        await callApi("bayarAngsuran", {
+          data: {
+            pinjaman_id: document.getElementById("angsPinjamanId").value,
+            tanggal: document.getElementById("angsTanggal").value,
+            bayar_pokok: Number(document.getElementById("angsPokok").value || 0),
+            bayar_bunga: Number(document.getElementById("angsBunga").value || 0)
+          }
+        });
+        document.getElementById("angsPokok").value = "0";
+        await refreshAllData();
+        alert("Pembayaran angsuran berhasil diproses.");
+      } catch (err) {
+        alert("Gagal memproses angsuran: " + err.message);
+      }
+    }
+
+    /* ---------------- MODUL TAHAP 2: SIMULASI PINJAMAN ---------------- */
+    function hitungSimulasi() {
+      const pokok = Math.max(0, Number(document.getElementById("simJumlah")?.value || 0));
+      const tenor = Math.max(1, Number(document.getElementById("simTenor")?.value || 1));
+      const bungaPct = Math.max(0, Number(document.getElementById("simBunga")?.value ?? 1)) / 100;
+      const metode = document.getElementById("simMetode")?.value || "Menurun";
+
+      let sisa = pokok;
+      let totalBunga = 0;
+      let angsuranKe1 = 0;
+      const pokokPerBulan = pokok / tenor;
+      const bungaFlatPerBulan = pokok * bungaPct;
+      const rowsHtml = [];
+
+      for (let m = 1; m <= tenor; m++) {
+        const bungaBulanIni = metode === "Flat" ? bungaFlatPerBulan : sisa * bungaPct;
+        const totalBulanIni = pokokPerBulan + bungaBulanIni;
+        sisa = Math.max(0, sisa - pokokPerBulan);
+        totalBunga += bungaBulanIni;
+        if (m === 1) angsuranKe1 = totalBulanIni;
+
+        rowsHtml.push(`
+          <tr>
+            <td class="py-2 px-3 font-semibold">Bulan ${m}</td>
+            <td class="py-2 px-3 text-right">${formatRupiah(Math.round(pokokPerBulan))}</td>
+            <td class="py-2 px-3 text-right text-ikn-orange">${formatRupiah(Math.round(bungaBulanIni))}</td>
+            <td class="py-2 px-3 text-right font-bold">${formatRupiah(Math.round(totalBulanIni))}</td>
+            <td class="py-2 px-3 text-right">${formatRupiah(Math.round(sisa))}</td>
+          </tr>
+        `);
+      }
+
+      document.getElementById("simAngsPertama").textContent = formatRupiah(Math.round(angsuranKe1));
+      document.getElementById("simTotalBunga").textContent = formatRupiah(Math.round(totalBunga));
+      document.getElementById("simTotalBayar").textContent = formatRupiah(Math.round(pokok + totalBunga));
+      document.getElementById("simTabelBody").innerHTML = rowsHtml.join("");
+    }
+
+    /* ---------------- MODUL TAHAP 2: ARISAN & UANG MAKAN TERPISAH ---------------- */
+    function renderArisanSection(ringkasan) {
+      document.getElementById("arsTotalKas").textContent = formatRupiah(ringkasan.total_arisan);
+      document.getElementById("umTotalKas").textContent = formatRupiah(ringkasan.total_uang_makan);
+
+      const tbody = document.getElementById("riwayatArisanBody");
+      if (!tbody) return;
+      tbody.innerHTML = riwayatIuranList.map(r => {
+        const ang = anggotaList.find(a => a.anggota_id === r.anggota_id);
+        const nama = ang ? `${ang.kode_anggota} - ${ang.nama_lengkap}` : r.anggota_id;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3">${r.tanggal_bayar || "-"}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${nama}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-ikn-navy">${formatRupiah(r.nominal_arisan)}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-ikn-orange">${formatRupiah(r.nominal_uang_makan)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function submitArisanUangMakan(e) {
+      e.preventDefault();
+      try {
+        await callApi("saveArisanUangMakan", {
+          data: {
+            anggota_id: document.getElementById("arsAnggota").value,
+            tanggal: document.getElementById("arsTanggal").value,
+            putaran_ke: Number(document.getElementById("arsPutaran").value || 1),
+            periode: (document.getElementById("arsTanggal").value || "").slice(0, 7),
+            nominal_arisan: Number(document.getElementById("arsNominal").value || 0),
+            nominal_uang_makan: Number(document.getElementById("umNominal").value || 0),
+            keterangan: document.getElementById("arsKet").value.trim()
+          }
+        });
+        await refreshAllData();
+        alert("Setoran Arisan dan Uang Makan berhasil disimpan secara terpisah.");
+      } catch (err) {
+        alert("Gagal menyimpan setoran: " + err.message);
+      }
     }
   </script>
 </body>
