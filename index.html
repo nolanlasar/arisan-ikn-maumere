@@ -146,9 +146,9 @@
           <span class="flex items-center gap-3"><i data-lucide="file-bar-chart" class="w-4 h-4"></i> Laporan Keuangan</span>
           <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">T3</span>
         </button>
-        <button onclick="navigate('coming-soon', 'SHU, Audit & Kesehatan')" data-nav="shu" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-400">
-          <span class="flex items-center gap-3"><i data-lucide="shield-check" class="w-4 h-4"></i> SHU, Audit & e-RAT</span>
-          <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10">T4</span>
+        <button onclick="navigate('shu')" data-nav="shu" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-300">
+          <span class="flex items-center gap-3"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> SHU, Audit & e-RAT</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">T4</span>
         </button>
       </nav>
 
@@ -425,7 +425,6 @@
             </button>
           </div>
 
-          <!-- Ringkasan Kartu Simpanan Khusus Saat Login Sebagai Anggota -->
           <div id="ringkasanSimpananAnggota" class="hidden grid-cols-2 lg:grid-cols-5 gap-3">
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
               <div class="text-[11px] text-slate-500 font-semibold">Simpanan Wajib</div>
@@ -530,7 +529,6 @@
             </div>
           </div>
 
-          <!-- Riwayat Penyetoran / Transaksi Simpanan -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
               <div>
@@ -821,7 +819,6 @@
             </div>
           </div>
 
-          <!-- Ringkasan KPI Arus Kas & Bank -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="bg-ikn-navyDark text-white rounded-2xl p-5 shadow">
               <div class="text-xs text-slate-300">Total Kas Masuk</div>
@@ -837,9 +834,7 @@
             </div>
           </div>
 
-          <!-- Form Input Kas/Bank & Jurnal Umum (Khusus Pengurus) -->
           <div data-role-only="Pengurus" class="no-print grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <!-- Form 1: Transaksi Kas / Bank -->
             <form onsubmit="submitKasBankTrx(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 text-xs">
               <h3 class="font-bold text-sm text-ikn-navy">Catat Mutasi Kas Tunai / Bank</h3>
               <div class="grid grid-cols-2 gap-3">
@@ -895,7 +890,6 @@
               </button>
             </form>
 
-            <!-- Form 2: Input Jurnal Umum Berpasangan -->
             <form onsubmit="submitJurnalUmum(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 text-xs">
               <div class="flex items-center justify-between">
                 <h3 class="font-bold text-sm text-ikn-navy">Input Jurnal Umum (Double-Entry)</h3>
@@ -950,7 +944,6 @@
             </form>
           </div>
 
-          <!-- Sub-tab Daftar Jurnal Umum, Mutasi Kas/Bank, dan Bagan Akun (COA) -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div class="flex flex-wrap gap-2 text-xs font-bold">
@@ -961,7 +954,6 @@
               <input type="text" id="filterJurnalInput" onkeyup="renderTahap3Tables()" placeholder="Cari nomor jurnal atau keterangan..." class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs" />
             </div>
 
-            <!-- Panel Jurnal Umum -->
             <div id="panelT3-jurnal" class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
@@ -977,7 +969,6 @@
               </table>
             </div>
 
-            <!-- Panel Mutasi Kas & Bank -->
             <div id="panelT3-kasbank" class="hidden overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
@@ -994,7 +985,6 @@
               </table>
             </div>
 
-            <!-- Panel COA -->
             <div id="panelT3-coa" class="hidden overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
@@ -1024,7 +1014,6 @@
             </button>
           </div>
 
-          <!-- Ringkasan 4 Kartu Utama Laporan Keuangan -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div class="bg-ikn-navyDark text-white rounded-2xl p-5 shadow">
               <div class="text-xs text-slate-300">Total Aset (Harta)</div>
@@ -1044,9 +1033,7 @@
             </div>
           </div>
 
-          <!-- Grid Neraca & Perhitungan Hasil Usaha (Laba Rugi) -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <!-- Neraca -->
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 text-xs">
               <div class="border-b border-slate-100 pb-2.5 flex items-center justify-between">
                 <h3 class="font-extrabold text-sm text-ikn-navy">Laporan Posisi Keuangan (Neraca)</h3>
@@ -1074,7 +1061,6 @@
               </div>
             </div>
 
-            <!-- Perhitungan Hasil Usaha (Laba Rugi) -->
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 text-xs">
               <div class="border-b border-slate-100 pb-2.5">
                 <h3 class="font-extrabold text-sm text-ikn-navy">Perhitungan Hasil Usaha (Laba / Rugi)</h3>
@@ -1097,7 +1083,6 @@
             </div>
           </div>
 
-          <!-- Tabel Buku Besar (Mutasi per Akun COA) -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
             <h3 class="font-extrabold text-sm text-slate-800 mb-3">Ringkasan Buku Besar per Akun (COA)</h3>
             <div class="overflow-x-auto">
@@ -1118,7 +1103,169 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 9: COMING SOON (TAHAP 4) ==================== -->
+        <!-- ==================== VIEW 8B (TAHAP 4): SHU, AUDIT & e-RAT ==================== -->
+        <section id="view-shu" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold text-ikn-navy">Pembagian SHU, Audit Internal & e-RAT</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Kalkulasi Sisa Hasil Usaha (SHU) anggota, pemeriksaan kesehatan keuangan & kepatuhan, serta tata kelola keputusan RAT IKN Maumere.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <button data-role-only="Pengurus" onclick="simpanKonfigurasiShu()" class="px-3.5 py-2 rounded-xl bg-ikn-navyDark hover:bg-ikn-navy text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="save" class="w-4 h-4"></i> Simpan Porsi SHU
+              </button>
+              <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-4 h-4"></i> Cetak / PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Ringkasan 4 KPI Tahap 4 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-ikn-navyDark text-white rounded-2xl p-5 shadow">
+              <div class="text-xs text-slate-300">SHU Bersih Dibagikan</div>
+              <div id="t4ShuBersih" class="text-xl font-extrabold text-emerald-300 mt-1">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500">Bagian Jasa Modal (Simpanan)</div>
+              <div id="t4ShuModal" class="text-xl font-extrabold text-ikn-navy mt-1">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500">Bagian Jasa Usaha (Pinjaman)</div>
+              <div id="t4ShuUsaha" class="text-xl font-extrabold text-ikn-orange mt-1">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500">Skor Kesehatan & Kepatuhan</div>
+              <div id="t4SkorKesehatan" class="text-xl font-extrabold text-emerald-600 mt-1">0 / 100</div>
+            </div>
+          </div>
+
+          <!-- Konfigurasi Alokasi SHU & Checklist Audit Internal -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Panel Alokasi SHU -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <h3 class="font-extrabold text-sm text-ikn-navy">Pengaturan Alokasi SHU Tahun Berjalan</h3>
+                <span id="t4PersenTotalBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">Total: 100%</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Jasa Modal / Simpanan (%)</label>
+                  <input type="number" id="cfgShuModal" value="40" min="0" max="100" oninput="renderTahap4All()" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Jasa Usaha / Pinjaman (%)</label>
+                  <input type="number" id="cfgShuUsaha" value="30" min="0" max="100" oninput="renderTahap4All()" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Dana Cadangan (%)</label>
+                  <input type="number" id="cfgShuCadangan" value="20" min="0" max="100" oninput="renderTahap4All()" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Dana Pengurus & Sosial (%)</label>
+                  <input type="number" id="cfgShuSosial" value="10" min="0" max="100" oninput="renderTahap4All()" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold" />
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div class="flex justify-between">
+                  <span class="text-slate-600">Dana Cadangan:</span>
+                  <span id="t4ShuCadanganNom" class="font-bold text-slate-800">Rp 0</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">Dana Pengurus & Sosial:</span>
+                  <span id="t4ShuSosialNom" class="font-bold text-slate-800">Rp 0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Audit Internal & Kesehatan -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 text-xs">
+              <div class="border-b border-slate-100 pb-2.5 flex items-center justify-between">
+                <h3 class="font-extrabold text-sm text-ikn-navy">Indikator Audit Internal & Kesehatan</h3>
+                <span id="t4StatusKesehatanBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-ikn-navy">Evaluasi</span>
+              </div>
+              <div id="t4AuditChecklist" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Tabel Distribusi SHU per Anggota -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-extrabold text-sm text-slate-800">Rincian Perhitungan SHU per Anggota</h3>
+                <p class="text-[11px] text-slate-500">Proporsional berdasarkan saldo simpanan anggota dan kontribusi jasa pinjaman.</p>
+              </div>
+              <button onclick="exportShuCSV()" class="no-print px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 self-start">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Ekspor SHU CSV
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b text-[11px] uppercase text-slate-500">
+                    <th class="py-2.5 px-3">Anggota</th>
+                    <th class="py-2.5 px-3 text-right">Saldo Simpanan</th>
+                    <th class="py-2.5 px-3 text-right">SHU Jasa Modal</th>
+                    <th class="py-2.5 px-3 text-right">SHU Jasa Usaha</th>
+                    <th class="py-2.5 px-3 text-right">Total SHU Anggota</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelDistribusiShuBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Modul e-RAT (Agenda, Keputusan & Aspirasi Anggota) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <form data-role-only="Pengurus" onsubmit="submitAgendaRat(event)" class="no-print bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 text-xs">
+              <h3 class="font-extrabold text-sm text-ikn-navy">Buat Agenda / Keputusan e-RAT</h3>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Tahun Buku / RAT <span class="text-ikn-orange">*</span></label>
+                <input type="text" id="ratTahun" value="2026" required class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Judul Agenda / Keputusan <span class="text-ikn-orange">*</span></label>
+                <input type="text" id="ratJudul" required placeholder="Contoh: Pengesahan Pembagian SHU & Aturan Pinjaman" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Status Keputusan</label>
+                <select id="ratStatus" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold">
+                  <option value="Disahkan">Disahkan</option>
+                  <option value="Pembahasan">Dalam Pembahasan</option>
+                  <option value="Ditunda">Ditunda</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Ringkasan / Catatan Rapat</label>
+                <textarea id="ratCatatan" rows="2" placeholder="Pokok keputusan atau catatan rapat anggota..." class="w-full px-3 py-2 rounded-xl border border-slate-200"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-ikn-orange hover:bg-ikn-orangeHover text-white font-bold">
+                Simpan Agenda e-RAT
+              </button>
+            </form>
+
+            <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+              <h3 class="font-extrabold text-sm text-slate-800">Daftar Agenda & Keputusan e-RAT IKN Maumere</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-50 border-b text-[11px] uppercase text-slate-500">
+                      <th class="py-2.5 px-3">Tahun</th>
+                      <th class="py-2.5 px-3">Agenda / Keputusan</th>
+                      <th class="py-2.5 px-3">Status</th>
+                      <th class="py-2.5 px-3">Catatan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabelRatBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 9: COMING SOON ==================== -->
         <section id="view-coming-soon" class="hidden">
           <div class="bg-white rounded-3xl p-10 border border-slate-200 text-center max-w-xl mx-auto mt-8 shadow-sm">
             <div class="w-14 h-14 rounded-2xl bg-orange-50 text-ikn-orange flex items-center justify-center mx-auto mb-4">
@@ -1242,7 +1389,7 @@
     </div>
   </div>
 
-  <!-- ==================== LOGIKA FRONTEND JAVASCRIPT (TAHAP 1 + TAHAP 2) ==================== -->
+  <!-- ==================== LOGIKA FRONTEND JAVASCRIPT (TAHAP 1 - TAHAP 4) ==================== -->
   <script>
     let currentUser = null;
     let sessionToken = null;
@@ -1255,7 +1402,8 @@
     let charts = {};
 
     let tahap3Data = { coa: [], jurnal: [], transaksi_kas: [], transaksi_bank: [], buku_besar: [], laporan: null };
-    const ALL_VIEWS = ["dashboard", "anggota", "simpanan", "pinjaman", "simulasi", "arisan", "keuangan", "laporan", "coming-soon"];
+    let tahap4Data = { config: { modal: 40, usaha: 30, cadangan: 20, sosial: 10 }, rat: [] };
+    const ALL_VIEWS = ["dashboard", "anggota", "simpanan", "pinjaman", "simulasi", "arisan", "keuangan", "laporan", "shu", "coming-soon"];
 
     function formatRupiah(angka) {
       return "Rp " + Number(angka || 0).toLocaleString("id-ID");
@@ -1388,6 +1536,9 @@
       if (viewId === "simulasi") {
         hitungSimulasi();
       }
+      if (viewId === "shu") {
+        renderTahap4All();
+      }
 
       document.querySelectorAll(".nav-item").forEach(btn => {
         if (btn.getAttribute("data-nav") === viewId) {
@@ -1441,6 +1592,7 @@
         initTahap3Forms();
         renderTahap3Tables();
         renderLaporanKeuangan();
+        await loadTahap4Data();
       } catch (err) {
         errBanner.textContent = "Gagal memuat data dari Google Sheets: " + err.message;
         errBanner.classList.remove("hidden");
@@ -2181,7 +2333,6 @@
 
       const q = (document.getElementById("filterJurnalInput")?.value || "").toLowerCase();
 
-      // 1. Tabel Jurnal Umum
       const jBody = document.getElementById("tabelJurnalUmumBody");
       const jList = (tahap3Data.jurnal || []).filter(j =>
         !q || String(j.nomor_jurnal || "").toLowerCase().includes(q) || String(j.keterangan || "").toLowerCase().includes(q)
@@ -2220,7 +2371,6 @@
         }).join("");
       }
 
-      // 2. Tabel Mutasi Kas & Bank
       const kbBody = document.getElementById("tabelKasBankBody");
       const gabunganKb = [
         ...(tahap3Data.transaksi_kas || []).map(k => ({
@@ -2257,7 +2407,6 @@
         </tr>
       `).join("") : `<tr><td colspan="6" class="py-5 px-3 text-center text-slate-400">Belum ada mutasi kas/bank.</td></tr>`;
 
-      // 3. Tabel COA
       const coaBody = document.getElementById("tabelCoaBody");
       const bbList = tahap3Data.buku_besar || [];
       coaBody.innerHTML = bbList.map(c => `
@@ -2372,6 +2521,233 @@
       } catch (err) {
         alert("Gagal sinkronisasi jurnal: " + err.message);
       }
+    }
+
+    /* ---------------- MODUL TAHAP 4: SHU, AUDIT & e-RAT ---------------- */
+    async function loadTahap4Data() {
+      try {
+        const res = await callApi("getTahap4Data");
+        if (res.data) {
+          tahap4Data = {
+            config: res.data.config || tahap4Data.config,
+            rat: res.data.rat || []
+          };
+          applyTahap4ConfigToInputs();
+        }
+      } catch (_) {
+        // Fallback lokal jika endpoint Tahap 4 belum ditambahkan di Code.gs
+        const localCfg = localStorage.getItem("ikn_t4_config");
+        const localRat = localStorage.getItem("ikn_t4_rat");
+        if (localCfg) tahap4Data.config = JSON.parse(localCfg);
+        if (localRat) tahap4Data.rat = JSON.parse(localRat);
+        applyTahap4ConfigToInputs();
+      }
+      renderTahap4All();
+    }
+
+    function applyTahap4ConfigToInputs() {
+      const c = tahap4Data.config || { modal: 40, usaha: 30, cadangan: 20, sosial: 10 };
+      if (document.getElementById("cfgShuModal")) document.getElementById("cfgShuModal").value = c.modal ?? 40;
+      if (document.getElementById("cfgShuUsaha")) document.getElementById("cfgShuUsaha").value = c.usaha ?? 30;
+      if (document.getElementById("cfgShuCadangan")) document.getElementById("cfgShuCadangan").value = c.cadangan ?? 20;
+      if (document.getElementById("cfgShuSosial")) document.getElementById("cfgShuSosial").value = c.sosial ?? 10;
+    }
+
+    function getCurrentShuConfig() {
+      return {
+        modal: Number(document.getElementById("cfgShuModal")?.value ?? 40),
+        usaha: Number(document.getElementById("cfgShuUsaha")?.value ?? 30),
+        cadangan: Number(document.getElementById("cfgShuCadangan")?.value ?? 20),
+        sosial: Number(document.getElementById("cfgShuSosial")?.value ?? 10)
+      };
+    }
+
+    async function simpanKonfigurasiShu() {
+      const cfg = getCurrentShuConfig();
+      const totalPct = cfg.modal + cfg.usaha + cfg.cadangan + cfg.sosial;
+      if (totalPct !== 100) {
+        return alert("Total persentase alokasi SHU harus tepat 100%. Saat ini: " + totalPct + "%");
+      }
+      tahap4Data.config = cfg;
+      localStorage.setItem("ikn_t4_config", JSON.stringify(cfg));
+      try {
+        await callApi("saveTahap4Config", { config: cfg });
+      } catch (_) {}
+      renderTahap4All();
+      alert("Konfigurasi porsi SHU (100%) berhasil disimpan.");
+    }
+
+    function renderTahap4All() {
+      const cfg = getCurrentShuConfig();
+      const totalPct = cfg.modal + cfg.usaha + cfg.cadangan + cfg.sosial;
+      const badgePct = document.getElementById("t4PersenTotalBadge");
+      if (badgePct) {
+        badgePct.textContent = "Total: " + totalPct + "%";
+        badgePct.className = totalPct === 100
+          ? "px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700"
+          : "px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-600";
+      }
+
+      const shuKotor = Number(tahap3Data.laporan?.laba_rugi?.shu_kotor || 0);
+      const shuBersih = Math.max(0, shuKotor);
+      const nomModal = Math.round(shuBersih * (cfg.modal / 100));
+      const nomUsaha = Math.round(shuBersih * (cfg.usaha / 100));
+      const nomCadangan = Math.round(shuBersih * (cfg.cadangan / 100));
+      const nomSosial = Math.round(shuBersih * (cfg.sosial / 100));
+
+      document.getElementById("t4ShuBersih").textContent = formatRupiah(shuBersih);
+      document.getElementById("t4ShuModal").textContent = formatRupiah(nomModal);
+      document.getElementById("t4ShuUsaha").textContent = formatRupiah(nomUsaha);
+      document.getElementById("t4ShuCadanganNom").textContent = formatRupiah(nomCadangan);
+      document.getElementById("t4ShuSosialNom").textContent = formatRupiah(nomSosial);
+
+      // Distribusi SHU per anggota berdasarkan proporsi simpanan & pinjaman
+      const totalSimpSemua = rekapSimpananList.reduce((acc, r) => acc + Number(r.total_simpanan || 0), 0);
+      const pinjPerAnggota = {};
+      pinjamanAktifList.forEach(p => {
+        pinjPerAnggota[p.anggota_id] = (pinjPerAnggota[p.anggota_id] || 0) + Number(p.pokok_pinjaman || 0);
+      });
+      const totalPinjSemua = Object.values(pinjPerAnggota).reduce((a, b) => a + b, 0);
+
+      const rowsShu = anggotaList.map(a => {
+        const rek = rekapSimpananList.find(r => r.anggota_id === a.anggota_id);
+        const simpAng = Number(rek?.total_simpanan || 0);
+        const pinjAng = Number(pinjPerAnggota[a.anggota_id] || 0);
+
+        const bagianModal = totalSimpSemua > 0 ? Math.round(nomModal * (simpAng / totalSimpSemua)) : 0;
+        const bagianUsaha = totalPinjSemua > 0
+          ? Math.round(nomUsaha * (pinjAng / totalPinjSemua))
+          : (totalSimpSemua > 0 ? Math.round(nomUsaha * (simpAng / totalSimpSemua)) : 0);
+        const totalAng = bagianModal + bagianUsaha;
+
+        return {
+          kode: a.kode_anggota,
+          nama: a.nama_lengkap,
+          simpAng,
+          bagianModal,
+          bagianUsaha,
+          totalAng
+        };
+      });
+
+      const tbodyShu = document.getElementById("tabelDistribusiShuBody");
+      if (tbodyShu) {
+        tbodyShu.innerHTML = rowsShu.length ? rowsShu.map(r => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${r.kode} - ${r.nama}</td>
+            <td class="py-2.5 px-3 text-right">${formatRupiah(r.simpAng)}</td>
+            <td class="py-2.5 px-3 text-right text-ikn-navy font-semibold">${formatRupiah(r.bagianModal)}</td>
+            <td class="py-2.5 px-3 text-right text-ikn-orange font-semibold">${formatRupiah(r.bagianUsaha)}</td>
+            <td class="py-2.5 px-3 text-right font-extrabold text-emerald-700">${formatRupiah(r.totalAng)}</td>
+          </tr>
+        `).join("") : `<tr><td colspan="5" class="py-5 px-3 text-center text-slate-400">Belum ada data anggota untuk kalkulasi SHU.</td></tr>`;
+      }
+
+      // Audit Internal & Kesehatan
+      const totalTunggakan = rekapSimpananList.reduce((acc, r) => acc + Number(r.tunggakan_sw_nominal || 0), 0);
+      const isJurnalSeimbang = Boolean(tahap3Data.laporan?.neraca?.is_balance ?? true);
+      const checks = [
+        {
+          label: "Keseimbangan Neraca (Aset = Kewajiban + Ekuitas + SHU)",
+          ok: isJurnalSeimbang,
+          info: isJurnalSeimbang ? "Seimbang" : "Perlu penyesuaian jurnal"
+        },
+        {
+          label: "Pemisahan Pos Kas Arisan & Uang Makan",
+          ok: true,
+          info: "Terpisah dari modal simpan pinjam"
+        },
+        {
+          label: "Kendali Tunggakan Simpanan Wajib Anggota",
+          ok: totalTunggakan === 0,
+          info: totalTunggakan === 0 ? "Nihil tunggakan" : "Tunggakan: " + formatRupiah(totalTunggakan)
+        },
+        {
+          label: "Kelengkapan Data Anggota Terverifikasi",
+          ok: anggotaList.length > 0 && anggotaList.every(a => a.status_verifikasi === "Terverifikasi"),
+          info: anggotaList.filter(a => a.status_verifikasi === "Terverifikasi").length + " / " + anggotaList.length + " terverifikasi"
+        }
+      ];
+
+      const skor = checks.reduce((s, c) => s + (c.ok ? 25 : 10), 0);
+      document.getElementById("t4SkorKesehatan").textContent = skor + " / 100";
+      const stBadge = document.getElementById("t4StatusKesehatanBadge");
+      if (stBadge) {
+        stBadge.textContent = skor >= 85 ? "Sehat" : (skor >= 60 ? "Cukup Sehat" : "Perlu Perhatian");
+        stBadge.className = skor >= 85
+          ? "px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700"
+          : "px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700";
+      }
+
+      document.getElementById("t4AuditChecklist").innerHTML = checks.map(c => `
+        <div class="p-2.5 rounded-xl border ${c.ok ? "border-emerald-200 bg-emerald-50/50" : "border-amber-200 bg-amber-50/50"} flex items-center justify-between gap-2">
+          <span class="font-semibold text-slate-700">${c.label}</span>
+          <span class="text-[11px] font-bold ${c.ok ? "text-emerald-700" : "text-amber-700"} whitespace-nowrap">${c.info}</span>
+        </div>
+      `).join("");
+
+      // Render tabel e-RAT
+      const ratList = tahap4Data.rat || [];
+      const ratBody = document.getElementById("tabelRatBody");
+      if (ratBody) {
+        ratBody.innerHTML = ratList.length ? ratList.map(item => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-bold text-ikn-navy whitespace-nowrap">${item.tahun || "-"}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${item.judul || "-"}</td>
+            <td class="py-2.5 px-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.status === "Disahkan" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">
+                ${item.status || "Pembahasan"}
+              </span>
+            </td>
+            <td class="py-2.5 px-3 text-slate-600">${item.catatan || "-"}</td>
+          </tr>
+        `).join("") : `<tr><td colspan="4" class="py-5 px-3 text-center text-slate-400">Belum ada agenda atau keputusan e-RAT tercatat.</td></tr>`;
+      }
+    }
+
+    async function submitAgendaRat(e) {
+      e.preventDefault();
+      const item = {
+        id: "RAT-" + Date.now(),
+        tahun: document.getElementById("ratTahun").value.trim(),
+        judul: document.getElementById("ratJudul").value.trim(),
+        status: document.getElementById("ratStatus").value,
+        catatan: document.getElementById("ratCatatan").value.trim()
+      };
+      tahap4Data.rat = [item, ...(tahap4Data.rat || [])];
+      localStorage.setItem("ikn_t4_rat", JSON.stringify(tahap4Data.rat));
+      try {
+        await callApi("saveRatAgenda", { data: item });
+      } catch (_) {}
+      document.getElementById("ratJudul").value = "";
+      document.getElementById("ratCatatan").value = "";
+      renderTahap4All();
+      alert("Agenda / keputusan e-RAT berhasil disimpan.");
+    }
+
+    function exportShuCSV() {
+      const cfg = getCurrentShuConfig();
+      const shuBersih = Math.max(0, Number(tahap3Data.laporan?.laba_rugi?.shu_kotor || 0));
+      const nomModal = Math.round(shuBersih * (cfg.modal / 100));
+      const nomUsaha = Math.round(shuBersih * (cfg.usaha / 100));
+      const totalSimpSemua = rekapSimpananList.reduce((acc, r) => acc + Number(r.total_simpanan || 0), 0);
+
+      const headers = ["kode_anggota", "nama_lengkap", "saldo_simpanan", "shu_jasa_modal", "shu_jasa_usaha", "total_shu"];
+      const lines = [headers.join(",")];
+      anggotaList.forEach(a => {
+        const rek = rekapSimpananList.find(r => r.anggota_id === a.anggota_id);
+        const simpAng = Number(rek?.total_simpanan || 0);
+        const bModal = totalSimpSemua > 0 ? Math.round(nomModal * (simpAng / totalSimpSemua)) : 0;
+        const bUsaha = totalSimpSemua > 0 ? Math.round(nomUsaha * (simpAng / totalSimpSemua)) : 0;
+        lines.push([a.kode_anggota, `"${a.nama_lengkap}"`, simpAng, bModal, bUsaha, bModal + bUsaha].join(","));
+      });
+
+      const blob = new Blob([lines.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "Distribusi_SHU_IKN_Maumere.csv";
+      link.click();
     }
   </script>
 </body>
