@@ -138,13 +138,13 @@
         </button>
 
         <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Akuntansi & Tata Kelola</div>
-        <button onclick="navigate('coming-soon', 'Keuangan & Akuntansi')" data-nav="keuangan" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-400">
+        <button onclick="navigate('keuangan')" data-nav="keuangan" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-300">
           <span class="flex items-center gap-3"><i data-lucide="book-open" class="w-4 h-4"></i> Keuangan & Jurnal</span>
-          <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10">T3</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">T3</span>
         </button>
-        <button onclick="navigate('coming-soon', 'Laporan Keuangan')" data-nav="laporan" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-400">
+        <button onclick="navigate('laporan')" data-nav="laporan" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-300">
           <span class="flex items-center gap-3"><i data-lucide="file-bar-chart" class="w-4 h-4"></i> Laporan Keuangan</span>
-          <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10">T3</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">T3</span>
         </button>
         <button onclick="navigate('coming-soon', 'SHU, Audit & Kesehatan')" data-nav="shu" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-slate-400">
           <span class="flex items-center gap-3"><i data-lucide="shield-check" class="w-4 h-4"></i> SHU, Audit & e-RAT</span>
@@ -804,7 +804,321 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 7: COMING SOON (TAHAP 3 & 4) ==================== -->
+        <!-- ==================== VIEW 7 (TAHAP 3): KEUANGAN, JURNAL UMUM & KAS/BANK ==================== -->
+        <section id="view-keuangan" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold text-ikn-navy">Keuangan, Jurnal Umum & Kas/Bank</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Pencatatan akuntansi berpasangan (Debit/Kredit), mutasi Kas Tunai & Bank, serta sinkronisasi transaksi Tahap 2.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <button data-role-only="Pengurus" onclick="sinkronisasiJurnalTahap2()" class="px-3.5 py-2 rounded-xl bg-ikn-navyDark hover:bg-ikn-navy text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sinkronkan Jurnal Tahap 2
+              </button>
+              <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-4 h-4"></i> Cetak / PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Ringkasan KPI Arus Kas & Bank -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-ikn-navyDark text-white rounded-2xl p-5 shadow">
+              <div class="text-xs text-slate-300">Total Kas Masuk</div>
+              <div id="t3KasMasuk" class="text-xl font-extrabold text-emerald-300 mt-1">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500">Total Kas Keluar</div>
+              <div id="t3KasKeluar" class="text-xl font-extrabold text-red-600 mt-1">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500">Saldo Kas Bersih</div>
+              <div id="t3SaldoKas" class="text-xl font-extrabold text-ikn-navy mt-1">Rp 0</div>
+            </div>
+          </div>
+
+          <!-- Form Input Kas/Bank & Jurnal Umum (Khusus Pengurus) -->
+          <div data-role-only="Pengurus" class="no-print grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Form 1: Transaksi Kas / Bank -->
+            <form onsubmit="submitKasBankTrx(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 text-xs">
+              <h3 class="font-bold text-sm text-ikn-navy">Catat Mutasi Kas Tunai / Bank</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Media Kas/Bank</label>
+                  <select id="kbMedia" onchange="updateKbAkunDefault()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 font-semibold">
+                    <option value="KAS">Kas Tunai Bendahara (1-101)</option>
+                    <option value="BANK">Kas Bank IKN Maumere (1-102)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Jenis Arus</label>
+                  <select id="kbJenisArus" onchange="updateKbAkunDefault()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 font-semibold">
+                    <option value="Masuk">Penerimaan (Masuk)</option>
+                    <option value="Keluar">Pengeluaran (Keluar)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Tanggal <span class="text-ikn-orange">*</span></label>
+                  <input type="date" id="kbTanggal" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Unit Usaha / Pos</label>
+                  <select id="kbUnitUsaha" class="w-full px-3 py-2.5 rounded-xl border border-slate-200">
+                    <option value="Simpan Pinjam">Simpan Pinjam</option>
+                    <option value="Arisan">Arisan</option>
+                    <option value="Induk">Induk / Uang Makan</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Akun Lawan (COA)</label>
+                  <select id="kbAkunLawan" class="w-full px-3 py-2.5 rounded-xl border border-slate-200"></select>
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Nominal (Rp) <span class="text-ikn-orange">*</span></label>
+                  <input type="number" id="kbNominal" required min="100" step="100" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 font-bold" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Keterangan Transaksi <span class="text-ikn-orange">*</span></label>
+                <input type="text" id="kbKeterangan" required placeholder="Contoh: Biaya konsumsi & ATK rapat bulanan IKN" class="w-full px-3 py-2.5 rounded-xl border border-slate-200" />
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-ikn-navyDark hover:bg-ikn-navy text-white font-bold">
+                Simpan Transaksi Kas/Bank & Jurnal Otomatis
+              </button>
+            </form>
+
+            <!-- Form 2: Input Jurnal Umum Berpasangan -->
+            <form onsubmit="submitJurnalUmum(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 text-xs">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-sm text-ikn-navy">Input Jurnal Umum (Double-Entry)</h3>
+                <button type="button" onclick="tambahBarisJurnal()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">
+                  + Tambah Baris
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Tanggal Jurnal <span class="text-ikn-orange">*</span></label>
+                  <input type="date" id="juTanggal" required class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Unit Usaha</label>
+                  <select id="juUnitUsaha" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+                    <option value="Simpan Pinjam">Simpan Pinjam</option>
+                    <option value="Arisan">Arisan</option>
+                    <option value="Induk">Induk</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Uraian / Keterangan Jurnal <span class="text-ikn-orange">*</span></label>
+                <input type="text" id="juKeterangan" required placeholder="Contoh: Koreksi pembukuan atau penyesuaian saldo" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+              </div>
+
+              <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-left border-collapse text-[11px]">
+                  <thead class="bg-slate-50 border-b text-slate-500 uppercase">
+                    <tr>
+                      <th class="py-2 px-2.5">Akun COA</th>
+                      <th class="py-2 px-2 text-right">Debit (Rp)</th>
+                      <th class="py-2 px-2 text-right">Kredit (Rp)</th>
+                      <th class="py-2 px-2 text-center"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="jurnalLinesBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-bold">
+                <span>Total Debit: <span id="juTotalDebit" class="text-ikn-navy">Rp 0</span></span>
+                <span>Total Kredit: <span id="juTotalKredit" class="text-ikn-navy">Rp 0</span></span>
+                <span id="juBalanceBadge" class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-700">Seimbang</span>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-ikn-orange hover:bg-ikn-orangeHover text-white font-bold">
+                Simpan Jurnal Umum
+              </button>
+            </form>
+          </div>
+
+          <!-- Sub-tab Daftar Jurnal Umum, Mutasi Kas/Bank, dan Bagan Akun (COA) -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div class="flex flex-wrap gap-2 text-xs font-bold">
+                <button onclick="switchTahap3SubTab('jurnal')" id="tabBtn-jurnal" class="px-3.5 py-2 rounded-xl bg-ikn-navy text-white">Daftar Jurnal Umum</button>
+                <button onclick="switchTahap3SubTab('kasbank')" id="tabBtn-kasbank" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200">Mutasi Kas & Bank</button>
+                <button onclick="switchTahap3SubTab('coa')" id="tabBtn-coa" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200">Bagan Akun (COA)</button>
+              </div>
+              <input type="text" id="filterJurnalInput" onkeyup="renderTahap3Tables()" placeholder="Cari nomor jurnal atau keterangan..." class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs" />
+            </div>
+
+            <!-- Panel Jurnal Umum -->
+            <div id="panelT3-jurnal" class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b text-[11px] uppercase text-slate-500">
+                    <th class="py-2.5 px-3">No. Jurnal & Tgl</th>
+                    <th class="py-2.5 px-3">Modul / Unit</th>
+                    <th class="py-2.5 px-3">Keterangan & Rincian Akun</th>
+                    <th class="py-2.5 px-3 text-right">Total Debit</th>
+                    <th class="py-2.5 px-3 text-right">Total Kredit</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelJurnalUmumBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+
+            <!-- Panel Mutasi Kas & Bank -->
+            <div id="panelT3-kasbank" class="hidden overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b text-[11px] uppercase text-slate-500">
+                    <th class="py-2.5 px-3">Tanggal</th>
+                    <th class="py-2.5 px-3">Media / Akun</th>
+                    <th class="py-2.5 px-3">Arus</th>
+                    <th class="py-2.5 px-3">Pos / Unit</th>
+                    <th class="py-2.5 px-3">Keterangan</th>
+                    <th class="py-2.5 px-3 text-right">Nominal</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelKasBankBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+
+            <!-- Panel COA -->
+            <div id="panelT3-coa" class="hidden overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b text-[11px] uppercase text-slate-500">
+                    <th class="py-2.5 px-3">Kode Akun</th>
+                    <th class="py-2.5 px-3">Nama Akun</th>
+                    <th class="py-2.5 px-3">Kategori</th>
+                    <th class="py-2.5 px-3">Saldo Normal</th>
+                    <th class="py-2.5 px-3 text-right">Saldo Akhir</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelCoaBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 8 (TAHAP 3): LAPORAN KEUANGAN ==================== -->
+        <section id="view-laporan" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold text-ikn-navy">Laporan Keuangan IKN Maumere</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Neraca (Posisi Keuangan), Perhitungan Hasil Usaha (SHU Kotor), dan Buku Besar Akun.</p>
+            </div>
+            <button onclick="window.print()" class="no-print px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 self-start">
+              <i data-lucide="printer" class="w-4 h-4"></i> Cetak Laporan / PDF
+            </button>
+          </div>
+
+          <!-- Ringkasan 4 Kartu Utama Laporan Keuangan -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-ikn-navyDark text-white rounded-2xl p-5 shadow">
+              <div class="text-xs text-slate-300">Total Aset (Harta)</div>
+              <div id="lapTotalAset" class="text-xl font-extrabold mt-1">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500">Total Kewajiban / Titipan</div>
+              <div id="lapTotalKewajiban" class="text-xl font-extrabold text-slate-800 mt-1">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500">Total Ekuitas (Simpanan)</div>
+              <div id="lapTotalEkuitas" class="text-xl font-extrabold text-ikn-navy mt-1">Rp 0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs text-slate-500">SHU Kotor Berjalan</div>
+              <div id="lapShuKotor" class="text-xl font-extrabold text-emerald-600 mt-1">Rp 0</div>
+            </div>
+          </div>
+
+          <!-- Grid Neraca & Perhitungan Hasil Usaha (Laba Rugi) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Neraca -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 text-xs">
+              <div class="border-b border-slate-100 pb-2.5 flex items-center justify-between">
+                <h3 class="font-extrabold text-sm text-ikn-navy">Laporan Posisi Keuangan (Neraca)</h3>
+                <span id="lapNeracaBalanceBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">Balance</span>
+              </div>
+
+              <div>
+                <div class="font-bold text-slate-700 uppercase text-[11px] mb-1.5">1. Aset (Aktiva)</div>
+                <div id="lapNeracaAsetList" class="divide-y divide-slate-100 border rounded-xl px-3"></div>
+              </div>
+
+              <div>
+                <div class="font-bold text-slate-700 uppercase text-[11px] mb-1.5">2. Kewajiban & Dana Titipan (Arisan, Uang Makan, Solidaritas)</div>
+                <div id="lapNeracaKewajibanList" class="divide-y divide-slate-100 border rounded-xl px-3"></div>
+              </div>
+
+              <div>
+                <div class="font-bold text-slate-700 uppercase text-[11px] mb-1.5">3. Ekuitas (Modal Simpanan Anggota)</div>
+                <div id="lapNeracaEkuitasList" class="divide-y divide-slate-100 border rounded-xl px-3"></div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between font-extrabold text-ikn-navy">
+                <span>Total Kewajiban + Ekuitas + SHU:</span>
+                <span id="lapTotalPasiva">Rp 0</span>
+              </div>
+            </div>
+
+            <!-- Perhitungan Hasil Usaha (Laba Rugi) -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 text-xs">
+              <div class="border-b border-slate-100 pb-2.5">
+                <h3 class="font-extrabold text-sm text-ikn-navy">Perhitungan Hasil Usaha (Laba / Rugi)</h3>
+              </div>
+
+              <div>
+                <div class="font-bold text-slate-700 uppercase text-[11px] mb-1.5">Pendapatan Jasa & Administrasi</div>
+                <div id="lapPendapatanList" class="divide-y divide-slate-100 border rounded-xl px-3"></div>
+              </div>
+
+              <div>
+                <div class="font-bold text-slate-700 uppercase text-[11px] mb-1.5">Beban & Biaya Operasional</div>
+                <div id="lapBiayaList" class="divide-y divide-slate-100 border rounded-xl px-3"></div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex justify-between font-extrabold text-emerald-800 text-sm">
+                <span>Sisa Hasil Usaha (SHU) Kotor:</span>
+                <span id="lapShuKotorDetail">Rp 0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Buku Besar (Mutasi per Akun COA) -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-extrabold text-sm text-slate-800 mb-3">Ringkasan Buku Besar per Akun (COA)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b text-[11px] uppercase text-slate-500">
+                    <th class="py-2.5 px-3">Kode</th>
+                    <th class="py-2.5 px-3">Nama Akun</th>
+                    <th class="py-2.5 px-3">Kategori</th>
+                    <th class="py-2.5 px-3 text-right">Mutasi Debit</th>
+                    <th class="py-2.5 px-3 text-right">Mutasi Kredit</th>
+                    <th class="py-2.5 px-3 text-right">Saldo Akhir</th>
+                  </tr>
+                </thead>
+                <tbody id="lapBukuBesarBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 9: COMING SOON (TAHAP 4) ==================== -->
         <section id="view-coming-soon" class="hidden">
           <div class="bg-white rounded-3xl p-10 border border-slate-200 text-center max-w-xl mx-auto mt-8 shadow-sm">
             <div class="w-14 h-14 rounded-2xl bg-orange-50 text-ikn-orange flex items-center justify-center mx-auto mb-4">
@@ -940,7 +1254,8 @@
     let riwayatIuranList = [];
     let charts = {};
 
-    const ALL_VIEWS = ["dashboard", "anggota", "simpanan", "pinjaman", "simulasi", "arisan", "coming-soon"];
+    let tahap3Data = { coa: [], jurnal: [], transaksi_kas: [], transaksi_bank: [], buku_besar: [], laporan: null };
+    const ALL_VIEWS = ["dashboard", "anggota", "simpanan", "pinjaman", "simulasi", "arisan", "keuangan", "laporan", "coming-soon"];
 
     function formatRupiah(angka) {
       return "Rp " + Number(angka || 0).toLocaleString("id-ID");
@@ -967,6 +1282,8 @@
       if (document.getElementById("pnjTanggal")) document.getElementById("pnjTanggal").value = todayISO();
       if (document.getElementById("angsTanggal")) document.getElementById("angsTanggal").value = todayISO();
       if (document.getElementById("arsTanggal")) document.getElementById("arsTanggal").value = todayISO();
+      if (document.getElementById("kbTanggal")) document.getElementById("kbTanggal").value = todayISO();
+      if (document.getElementById("juTanggal")) document.getElementById("juTanggal").value = todayISO();
 
       if (!isApiConfigured()) {
         const alertBox = document.getElementById("loginAlert");
@@ -1096,10 +1413,11 @@
       const errBanner = document.getElementById("globalErrorBanner");
       errBanner.classList.add("hidden");
       try {
-        const [dashRes, angRes, t2Res] = await Promise.all([
+        const [dashRes, angRes, t2Res, t3Res] = await Promise.all([
           callApi("getDashboard"),
           callApi("getAnggotaList"),
-          callApi("getTahap2Data")
+          callApi("getTahap2Data"),
+          callApi("getTahap3Data")
         ]);
         renderDashboard(dashRes.dashboard);
         anggotaList = angRes.data || [];
@@ -1118,6 +1436,11 @@
         renderPinjamanTable();
         populatePinjamanSelect();
         renderArisanSection(t2Res.ringkasan_terpisah || { total_arisan: 0, total_uang_makan: 0 });
+
+        tahap3Data = t3Res || tahap3Data;
+        initTahap3Forms();
+        renderTahap3Tables();
+        renderLaporanKeuangan();
       } catch (err) {
         errBanner.textContent = "Gagal memuat data dari Google Sheets: " + err.message;
         errBanner.classList.remove("hidden");
@@ -1760,6 +2083,294 @@
         alert("Setoran Arisan dan Uang Makan berhasil disimpan secara terpisah.");
       } catch (err) {
         alert("Gagal menyimpan setoran: " + err.message);
+      }
+    }
+
+    /* ---------------- MODUL TAHAP 3: KEUANGAN, JURNAL UMUM & LAPORAN ---------------- */
+    function initTahap3Forms() {
+      const coaList = tahap3Data.coa || [];
+      const akunLawanSel = document.getElementById("kbAkunLawan");
+      if (akunLawanSel && coaList.length) {
+        akunLawanSel.innerHTML = coaList
+          .filter(c => c.kode_akun !== "1-101" && c.kode_akun !== "1-102")
+          .map(c => `<option value="${c.kode_akun}">${c.kode_akun} - ${c.nama_akun}</option>`)
+          .join("");
+        updateKbAkunDefault();
+      }
+
+      const linesBody = document.getElementById("jurnalLinesBody");
+      if (linesBody && linesBody.children.length === 0 && coaList.length) {
+        tambahBarisJurnal();
+        tambahBarisJurnal();
+      }
+    }
+
+    function updateKbAkunDefault() {
+      const arus = document.getElementById("kbJenisArus")?.value;
+      const sel = document.getElementById("kbAkunLawan");
+      if (!sel) return;
+      const targetKode = arus === "Masuk" ? "4-102" : "5-101";
+      if ([...sel.options].some(o => o.value === targetKode)) {
+        sel.value = targetKode;
+      }
+    }
+
+    function tambahBarisJurnal() {
+      const tbody = document.getElementById("jurnalLinesBody");
+      if (!tbody) return;
+      const coaOptions = (tahap3Data.coa || [])
+        .map(c => `<option value="${c.kode_akun}">${c.kode_akun} - ${c.nama_akun}</option>`)
+        .join("");
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="py-1.5 px-2">
+          <select class="ju-line-akun w-full px-2 py-1.5 rounded-lg border border-slate-200">${coaOptions}</select>
+        </td>
+        <td class="py-1.5 px-2">
+          <input type="number" min="0" step="100" value="0" oninput="hitungBalanceJurnal()"
+            class="ju-line-debit w-24 text-right px-2 py-1.5 rounded-lg border border-slate-200 font-semibold" />
+        </td>
+        <td class="py-1.5 px-2">
+          <input type="number" min="0" step="100" value="0" oninput="hitungBalanceJurnal()"
+            class="ju-line-kredit w-24 text-right px-2 py-1.5 rounded-lg border border-slate-200 font-semibold" />
+        </td>
+        <td class="py-1.5 px-2 text-center">
+          <button type="button" onclick="this.closest('tr').remove(); hitungBalanceJurnal();" class="text-red-500 hover:text-red-700 font-bold">✕</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      hitungBalanceJurnal();
+    }
+
+    function hitungBalanceJurnal() {
+      let totDeb = 0, totKre = 0;
+      document.querySelectorAll(".ju-line-debit").forEach(el => totDeb += Number(el.value || 0));
+      document.querySelectorAll(".ju-line-kredit").forEach(el => totKre += Number(el.value || 0));
+
+      document.getElementById("juTotalDebit").textContent = formatRupiah(totDeb);
+      document.getElementById("juTotalKredit").textContent = formatRupiah(totKre);
+
+      const badge = document.getElementById("juBalanceBadge");
+      if (totDeb > 0 && Math.round(totDeb) === Math.round(totKre)) {
+        badge.textContent = "Seimbang (Balance)";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-700";
+      } else {
+        badge.textContent = "Selisih: " + formatRupiah(Math.abs(totDeb - totKre));
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] bg-red-100 text-red-700";
+      }
+    }
+
+    function switchTahap3SubTab(tab) {
+      ["jurnal", "kasbank", "coa"].forEach(t => {
+        document.getElementById("panelT3-" + t)?.classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("tabBtn-" + t);
+        if (btn) {
+          btn.className = t === tab
+            ? "px-3.5 py-2 rounded-xl bg-ikn-navy text-white"
+            : "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200";
+        }
+      });
+    }
+
+    function renderTahap3Tables() {
+      const arus = tahap3Data.laporan?.arus_kas || { kas_masuk: 0, kas_keluar: 0, saldo_kas_bersih: 0 };
+      document.getElementById("t3KasMasuk").textContent = formatRupiah(arus.kas_masuk);
+      document.getElementById("t3KasKeluar").textContent = formatRupiah(arus.kas_keluar);
+      document.getElementById("t3SaldoKas").textContent = formatRupiah(arus.saldo_kas_bersih);
+
+      const q = (document.getElementById("filterJurnalInput")?.value || "").toLowerCase();
+
+      // 1. Tabel Jurnal Umum
+      const jBody = document.getElementById("tabelJurnalUmumBody");
+      const jList = (tahap3Data.jurnal || []).filter(j =>
+        !q || String(j.nomor_jurnal || "").toLowerCase().includes(q) || String(j.keterangan || "").toLowerCase().includes(q)
+      );
+      if (!jList.length) {
+        jBody.innerHTML = `<tr><td colspan="5" class="py-5 px-3 text-center text-slate-400">Belum ada entri jurnal. Klik "Sinkronkan Jurnal Tahap 2" atau input jurnal baru.</td></tr>`;
+      } else {
+        jBody.innerHTML = jList.map(j => {
+          const rincianHtml = (j.details || []).map(d => {
+            const coa = (tahap3Data.coa || []).find(c => c.kode_akun === d.kode_akun);
+            const namaAkun = coa ? `${d.kode_akun} (${coa.nama_akun})` : d.kode_akun;
+            const nomText = Number(d.debit || 0) > 0
+              ? `<span class="text-ikn-navy font-semibold">D: ${formatRupiah(d.debit)}</span>`
+              : `<span class="text-ikn-orange font-semibold pl-3">K: ${formatRupiah(d.kredit)}</span>`;
+            return `<div class="text-[11px] text-slate-500 flex justify-between max-w-md"><span>${namaAkun}</span><span>${nomText}</span></div>`;
+          }).join("");
+
+          return `
+            <tr class="hover:bg-slate-50 align-top">
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <div class="font-bold text-ikn-navy">${j.nomor_jurnal || "-"}</div>
+                <div class="text-[11px] text-slate-400">${j.tanggal || "-"}</div>
+              </td>
+              <td class="py-2.5 px-3">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">${j.referensi_modul || "-"}</span>
+                <div class="text-[11px] text-slate-500 mt-0.5">${j.unit_usaha || "-"}</div>
+              </td>
+              <td class="py-2.5 px-3">
+                <div class="font-semibold text-slate-800 mb-1">${j.keterangan || "-"}</div>
+                ${rincianHtml}
+              </td>
+              <td class="py-2.5 px-3 text-right font-bold text-slate-800 whitespace-nowrap">${formatRupiah(j.total_debit)}</td>
+              <td class="py-2.5 px-3 text-right font-bold text-slate-800 whitespace-nowrap">${formatRupiah(j.total_kredit)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // 2. Tabel Mutasi Kas & Bank
+      const kbBody = document.getElementById("tabelKasBankBody");
+      const gabunganKb = [
+        ...(tahap3Data.transaksi_kas || []).map(k => ({
+          tanggal: k.tanggal,
+          media: "KAS (" + (k.akun_kas_bank || "1-101") + ")",
+          jenis_arus: k.jenis_arus,
+          pos: (k.kategori_pos || "-") + " • " + (k.unit_usaha || "-"),
+          keterangan: k.keterangan,
+          nominal: k.nominal
+        })),
+        ...(tahap3Data.transaksi_bank || []).map(b => ({
+          tanggal: b.tanggal,
+          media: "BANK (" + (b.akun_bank || "1-102") + ")",
+          jenis_arus: b.jenis_arus,
+          pos: "Rekening Bank (" + (b.is_rekonsiliasi || "Belum") + ")",
+          keterangan: b.keterangan,
+          nominal: b.nominal
+        }))
+      ];
+      kbBody.innerHTML = gabunganKb.length ? gabunganKb.map(item => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 whitespace-nowrap">${item.tanggal || "-"}</td>
+          <td class="py-2.5 px-3 font-bold text-ikn-navy">${item.media}</td>
+          <td class="py-2.5 px-3">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.jenis_arus === "Masuk" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"}">
+              ${item.jenis_arus}
+            </span>
+          </td>
+          <td class="py-2.5 px-3 text-slate-600">${item.pos}</td>
+          <td class="py-2.5 px-3 text-slate-700">${item.keterangan || "-"}</td>
+          <td class="py-2.5 px-3 text-right font-extrabold ${item.jenis_arus === "Masuk" ? "text-emerald-700" : "text-red-600"}">
+            ${item.jenis_arus === "Masuk" ? "+" : "-"} ${formatRupiah(item.nominal)}
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="6" class="py-5 px-3 text-center text-slate-400">Belum ada mutasi kas/bank.</td></tr>`;
+
+      // 3. Tabel COA
+      const coaBody = document.getElementById("tabelCoaBody");
+      const bbList = tahap3Data.buku_besar || [];
+      coaBody.innerHTML = bbList.map(c => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-bold text-ikn-navy">${c.kode_akun}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800">${c.nama_akun}</td>
+          <td class="py-2.5 px-3 text-slate-600">${c.kategori}</td>
+          <td class="py-2.5 px-3 text-slate-500">${c.saldo_normal}</td>
+          <td class="py-2.5 px-3 text-right font-extrabold text-ikn-navy">${formatRupiah(c.saldo)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderLaporanKeuangan() {
+      const lap = tahap3Data.laporan;
+      if (!lap) return;
+
+      document.getElementById("lapTotalAset").textContent = formatRupiah(lap.neraca.total_aset);
+      document.getElementById("lapTotalKewajiban").textContent = formatRupiah(lap.neraca.total_kewajiban);
+      document.getElementById("lapTotalEkuitas").textContent = formatRupiah(lap.neraca.total_ekuitas);
+      document.getElementById("lapShuKotor").textContent = formatRupiah(lap.laba_rugi.shu_kotor);
+      document.getElementById("lapTotalPasiva").textContent = formatRupiah(lap.neraca.total_kewajiban_ekuitas_shu);
+      document.getElementById("lapShuKotorDetail").textContent = formatRupiah(lap.laba_rugi.shu_kotor);
+
+      const renderBarisAkun = (items) => items.map(a => `
+        <div class="py-2 flex items-center justify-between">
+          <span class="text-slate-700"><strong class="text-ikn-navy">${a.kode_akun}</strong> ${a.nama_akun}</span>
+          <span class="font-bold text-slate-900">${formatRupiah(a.saldo)}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("lapNeracaAsetList").innerHTML = renderBarisAkun(lap.neraca.aset || []);
+      document.getElementById("lapNeracaKewajibanList").innerHTML = renderBarisAkun(lap.neraca.kewajiban || []);
+      document.getElementById("lapNeracaEkuitasList").innerHTML = renderBarisAkun(lap.neraca.ekuitas || []);
+      document.getElementById("lapPendapatanList").innerHTML = renderBarisAkun(lap.laba_rugi.pendapatan || []);
+      document.getElementById("lapBiayaList").innerHTML = renderBarisAkun(lap.laba_rugi.biaya || []);
+
+      const bbBody = document.getElementById("lapBukuBesarBody");
+      bbBody.innerHTML = (tahap3Data.buku_besar || []).map(b => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-bold text-ikn-navy">${b.kode_akun}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800">${b.nama_akun}</td>
+          <td class="py-2.5 px-3 text-slate-500">${b.kategori}</td>
+          <td class="py-2.5 px-3 text-right">${formatRupiah(b.debit)}</td>
+          <td class="py-2.5 px-3 text-right">${formatRupiah(b.kredit)}</td>
+          <td class="py-2.5 px-3 text-right font-extrabold text-ikn-navy">${formatRupiah(b.saldo)}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function submitKasBankTrx(e) {
+      e.preventDefault();
+      try {
+        const res = await callApi("saveKasBankTrx", {
+          data: {
+            media: document.getElementById("kbMedia").value,
+            jenis_arus: document.getElementById("kbJenisArus").value,
+            tanggal: document.getElementById("kbTanggal").value,
+            unit_usaha: document.getElementById("kbUnitUsaha").value,
+            akun_lawan: document.getElementById("kbAkunLawan").value,
+            nominal: Number(document.getElementById("kbNominal").value || 0),
+            keterangan: document.getElementById("kbKeterangan").value.trim()
+          }
+        });
+        document.getElementById("kbNominal").value = "";
+        document.getElementById("kbKeterangan").value = "";
+        await refreshAllData();
+        alert(res.message || "Transaksi Kas/Bank berhasil dicatat.");
+      } catch (err) {
+        alert("Gagal menyimpan transaksi Kas/Bank: " + err.message);
+      }
+    }
+
+    async function submitJurnalUmum(e) {
+      e.preventDefault();
+      try {
+        const lines = [];
+        document.querySelectorAll("#jurnalLinesBody tr").forEach(tr => {
+          const kode = tr.querySelector(".ju-line-akun")?.value;
+          const deb = Number(tr.querySelector(".ju-line-debit")?.value || 0);
+          const kre = Number(tr.querySelector(".ju-line-kredit")?.value || 0);
+          if (kode && (deb > 0 || kre > 0)) {
+            lines.push({ kode_akun: kode, debit: deb, kredit: kre });
+          }
+        });
+
+        const res = await callApi("saveJurnalUmum", {
+          data: {
+            tanggal: document.getElementById("juTanggal").value,
+            unit_usaha: document.getElementById("juUnitUsaha").value,
+            keterangan: document.getElementById("juKeterangan").value.trim(),
+            lines: lines
+          }
+        });
+        document.getElementById("juKeterangan").value = "";
+        document.getElementById("jurnalLinesBody").innerHTML = "";
+        tambahBarisJurnal();
+        tambahBarisJurnal();
+        await refreshAllData();
+        alert(res.message || "Jurnal umum berhasil disimpan.");
+      } catch (err) {
+        alert("Gagal menyimpan jurnal umum: " + err.message);
+      }
+    }
+
+    async function sinkronisasiJurnalTahap2() {
+      if (!confirm("Sinkronkan seluruh transaksi Simpanan, Arisan, dan Uang Makan Tahap 2 ke Jurnal Umum?")) return;
+      try {
+        const res = await callApi("sinkronisasiJurnalTahap2");
+        await refreshAllData();
+        alert(res.message || "Sinkronisasi jurnal selesai.");
+      } catch (err) {
+        alert("Gagal sinkronisasi jurnal: " + err.message);
       }
     }
   </script>
